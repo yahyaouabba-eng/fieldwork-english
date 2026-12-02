@@ -1,0 +1,108 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { review, newCard, retrievability, intervalDays } from '../js/fsrs.js';
+import { defaultState, buildSession, answer, itemStatus, pickNew, DAY, estimateLevel, rankFor } from '../js/engine.js';
+import { ensurePlan, completeTask, toggleTask, planProgress } from '../js/planning.js';
+
+const T0 = new Date(2026, 11, 2, 8, 0).getTime();
+const items = Array.from({ length: 40 }, (_, i) => ({
+  id: 'w' + i, track: i % 4 === 0 ? 'pro' : 'gen', zipf: 6 - i * 0.05, en: 'word' + i, fr: 'mot' + i,
+  ex: 'This is a simple example number ' + i,
+}));
+
+test('FSRS: better ratings give longer intervals', () => {
+  const c = newCard();
+  const due = [1, 2, 3, 4].map(g => review(c, g, T0).due - T0);
+  assert.ok(due[0] < due[1] && due[1] <= due[2] && due[2] < due[3]);
+  assert.equal(due[0], 60000);
+});
+
+test('FSRS: interval grows after successive Good reviews', () => {
+  let c = review(newCard(), 3, T0);
+  const first = c.due - T0;
+  c = review(c, 3, c.due);
+  assert.ok(c.due - c.last > first);
+});
+
+test('FSRS: retrievability at interval equals target retention', () => {
+  const s = 10;
+  assert.ok(Math.abs(retrievability(intervalDays(s, 0.9), s) - 0.9) < 1e-9);
+});
+
+test('FSRS: lapse lowers stability and counts', () => {
+  let c = review(newCard(), 3, T0);
+  c = review(c, 3, c.due);
+  const s = c.s;
+  c = review(c, 1, c.due);
+  assert.ok(c.s < s);
+  assert.equal(c.lapses, 1);
+});
+
+test('session respects new-per-day limit and interleaves tracks', () => {
+  const st = defaultState(T0);
+  st.settings.newPerDay = 8;
+  const s = buildSession(st, items, { minutes: 30, now: T0 });
+  const learned = s.filter(e => e.kind === 'learn');
+  assert.ok(learned.length <= 8 && learned.length > 0);
+  const picked = pickNew(st, items, 8);
+  assert.ok(picked.some(i => i.track === 'pro'));
+  assert.ok(picked.some(i => i.track === 'gen'));
+});
+
+test('answers update status and daily new count', () => {
+  const st = defaultState(T0);
+  answer(st, { id: 'w1', dir: 'r', kind: 'learn' }, 3, T0);
+  assert.equal(itemStatus(st, 'w1'), 'seen');
+  assert.equal(st.newToday.n, 1);
+  answer(st, { id: 'w1', dir: 'r', kind: 'flash' }, 1, T0 + 1000);
+  assert.equal(st.errors.w1.n, 1);
+});
+
+test('due reviews come back in a later session; night mode adds no new items', () => {
+  const st = defaultState(T0);
+  answer(st, { id: 'w2', dir: 'r', kind: 'learn' }, 3, T0);
+  const later = T0 + 10 * DAY;
+  const s = buildSession(st, items, { minutes: 5, now: later });
+  assert.ok(s.some(e => e.id === 'w2' && e.kind !== 'learn'));
+  const night = buildSession(st, items, { minutes: 10, mode: 'night', now: T0 + 3600000 });
+  assert.ok(night.every(e => e.kind === 'calm'));
+});
+
+test('planning: unchecked tasks are carried to the next day, done ones are not', () => {
+  const st = defaultState(T0);
+  const p1 = ensurePlan(st, { missionAvailable: true }, T0);
+  assert.ok(p1.tasks.length >= 4 && p1.tasks.length <= 6);
+  completeTask(st, 'new', T0);
+  completeTask(st, 'chunk', T0);
+  const open = p1.tasks.filter(t => !t.done).map(t => t.kind);
+  const p2 = ensurePlan(st, { missionAvailable: true }, T0 + DAY);
+  const carried = p2.tasks.filter(t => t.carried).map(t => t.kind);
+  assert.deepEqual(carried.sort(), open.sort().filter(k => carried.includes(k)));
+  assert.ok(!carried.includes('new') && !carried.includes('chunk'));
+  assert.ok(p2.tasks.length <= 6);
+  assert.ok(p2.tasks.slice(0, carried.length).every(t => t.carried), 'carried tasks come first');
+});
+
+test('planning: skipped days still carry over, and plan is stable within a day', () => {
+  const st = defaultState(T0);
+  ensurePlan(st, {}, T0);
+  const p3 = ensurePlan(st, {}, T0 + 3 * DAY);
+  assert.ok(p3.tasks.some(t => t.carried));
+  assert.equal(ensurePlan(st, {}, T0 + 3 * DAY + 3600000), p3);
+});
+
+test('planning: toggling awards and removes clues; closed state', () => {
+  const st = defaultState(T0);
+  const p = ensurePlan(st, {}, T0);
+  for (const t of p.tasks) toggleTask(st, t.id, T0);
+  assert.equal(st.clues, p.tasks.length);
+  assert.ok(planProgress(p).closed);
+  toggleTask(st, p.tasks[0].id, T0);
+  assert.equal(st.clues, p.tasks.length - 1);
+});
+
+test('level and rank helpers', () => {
+  assert.equal(estimateLevel(0).level, 'A1');
+  assert.equal(estimateLevel(1200).level, 'B1');
+  assert.equal(rankFor(35).name, 'Associate Investigator');
+});

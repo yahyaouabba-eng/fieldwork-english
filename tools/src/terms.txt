@@ -1,0 +1,93 @@
+# Professional & fraud terms. Format: track|domain|en|ipa|fr|simple English definition|example|note
+pro|Financial reporting|financial statements|faɪˈnænʃl ˈsteɪtmənts|états financiers|The official reports that show a company's performance and position.|The financial statements were approved by the board.|
+pro|Financial reporting|balance sheet|ˈbæləns ʃiːt|bilan|A statement of what a company owns and owes on a given date.|The balance sheet shows high levels of debt.|
+pro|Financial reporting|income statement|ˈɪnkʌm ˈsteɪtmənt|compte de résultat|A statement of revenue and expenses for a period.|Revenue fell in the income statement.|Aussi : profit and loss account (UK).
+pro|Financial reporting|cash flow statement|kæʃ fləʊ ˈsteɪtmənt|tableau des flux de trésorerie|A statement of cash coming in and going out.|The cash flow statement shows negative operating cash flow.|
+pro|Financial reporting|revenue|ˈrevənjuː|chiffre d'affaires, produits|Money a company earns from its normal activities.|Revenue increased by 12% this year.|Faux ami : « revenu » d'une personne = income.
+pro|Financial reporting|expenses|ɪkˈspensɪz|charges|Costs incurred to earn revenue.|Travel expenses doubled last quarter.|Faux ami : « charges » ≠ charges (frais facturés).
+pro|Financial reporting|accruals|əˈkruːəlz|charges à payer, régularisations|Expenses recorded before they are paid.|We booked accruals for unpaid invoices.|
+pro|Financial reporting|provision|prəˈvɪʒn|provision|An amount set aside for a likely future cost.|The company recorded a provision for litigation.|
+pro|Financial reporting|impairment|ɪmˈpeəmənt|dépréciation|A fall in the value of an asset below its book value.|Goodwill impairment reduced profit.|
+pro|Financial reporting|revenue recognition|ˈrevənjuː ˌrekəɡˈnɪʃn|comptabilisation du chiffre d'affaires|The rules for when revenue is recorded.|Early revenue recognition is a common red flag.|
+pro|Financial reporting|accounts payable|əˈkaʊnts ˈpeɪəbl|dettes fournisseurs|Money a company owes to suppliers.|Accounts payable increased at year end.|
+pro|Financial reporting|accounts receivable|əˈkaʊnts rɪˈsiːvəbl|créances clients|Money customers owe to the company.|Accounts receivable are growing faster than sales.|
+pro|Financial reporting|general ledger|ˈdʒenrəl ˈledʒə|grand livre|The main record of all accounting entries.|We extracted the general ledger for 2026.|
+pro|Financial reporting|journal entry|ˈdʒɜːnl ˈentri|écriture comptable|A single record of a transaction in the accounts.|A manual journal entry was posted on 31 December.|
+pro|Financial reporting|month-end closing|mʌnθ end ˈkləʊzɪŋ|clôture mensuelle|The process of finalising the accounts each month.|The month-end closing takes five days.|
+pro|Financial reporting|consolidation|kənˌsɒlɪˈdeɪʃn|consolidation|Combining the accounts of a group of companies.|Intercompany balances are eliminated on consolidation.|
+pro|Financial reporting|intercompany transactions|ˌɪntəˈkʌmpəni trænˈzækʃnz|opérations intragroupe|Transactions between companies of the same group.|Intercompany transactions must be eliminated.|
+pro|Financial reporting|going concern|ˈɡəʊɪŋ kənˈsɜːn|continuité d'exploitation|The assumption that a company will keep operating for the next 12 months.|There is significant doubt about the going concern.|
+pro|Financial reporting|working capital|ˈwɜːkɪŋ ˈkæpɪtl|besoin en fonds de roulement|Current assets minus current liabilities.|Working capital needs increased.|
+pro|Financial reporting|cash flow|kæʃ fləʊ|flux de trésorerie|Money moving in and out of a business.|Cash flow is the main concern this year.|
+pro|Audit|statutory auditor|ˈstætʃətri ˈɔːdɪtə|commissaire aux comptes|The independent auditor required by law.|The statutory auditor signed the report.|
+pro|Audit|material misstatement|məˈtɪəriəl mɪsˈsteɪtmənt|anomalie significative|An error or omission big enough to change a reader's decision.|We found no material misstatement.|
+pro|Audit|materiality|məˌtɪəriˈæləti|seuil de signification|The level above which an error matters.|Materiality was set at 1% of revenue.|
+pro|Audit|audit evidence|ˈɔːdɪt ˈevɪdəns|éléments probants|Information used by the auditor to reach conclusions.|We obtained sufficient appropriate audit evidence.|
+pro|Audit|internal controls|ɪnˈtɜːnl kənˈtrəʊlz|contrôle interne|Procedures that prevent or detect errors and fraud.|Internal controls over payments were weak.|
+pro|Audit|substantive procedures|səbˈstæntɪv prəˈsiːdʒəz|contrôles de substance|Tests that look directly at amounts and balances.|We performed substantive procedures on revenue.|
+pro|Audit|sampling|ˈsɑːmplɪŋ|échantillonnage|Testing a selection of items instead of all of them.|We used statistical sampling for expenses.|
+pro|Audit|professional skepticism|prəˈfeʃənl ˈskeptɪsɪzəm|esprit critique professionnel|A questioning mind and critical assessment of evidence.|Professional skepticism is essential in fraud cases.|UK : scepticism.
+pro|Audit|risk assessment|rɪsk əˈsesmənt|évaluation des risques|Identifying and analysing what could go wrong.|The risk assessment highlighted procurement.|
+pro|Audit|audit opinion|ˈɔːdɪt əˈpɪnjən|opinion d'audit|The auditor's conclusion on the financial statements.|The audit opinion was qualified.|
+pro|Audit|management representation letter|ˈmænɪdʒmənt ˌreprɪzenˈteɪʃn ˈletə|lettre d'affirmation|A letter where management confirms information to the auditor.|We received the management representation letter.|
+pro|Audit|audit trail|ˈɔːdɪt treɪl|piste d'audit|A record that shows who did what and when.|The audit trail shows the entry was changed twice.|
+pro|Audit|segregation of duties|ˌseɡrɪˈɡeɪʃn əv ˈdjuːtiz|séparation des tâches|Different people handle different steps of a process.|There was no segregation of duties in purchasing.|
+pro|Audit|reconciliation|ˌrekənsɪliˈeɪʃn|rapprochement|Comparing two records to check they agree.|The bank reconciliation was not prepared.|
+pro|Corporate finance|valuation|ˌvæljuˈeɪʃn|évaluation|Estimating what a business or asset is worth.|The valuation was based on discounted cash flows.|
+pro|Corporate finance|due diligence|djuː ˈdɪlɪdʒəns|audit d'acquisition, due diligence|A detailed investigation before a deal.|The financial due diligence revealed hidden debts.|
+pro|Corporate finance|forecast|ˈfɔːkɑːst|prévision|An estimate of future results.|The forecast was too optimistic.|
+pro|Corporate finance|budget|ˈbʌdʒɪt|budget|A financial plan for a period.|We are 5% over budget.|
+pro|Corporate finance|profitability|ˌprɒfɪtəˈbɪləti|rentabilité|The ability to make a profit.|Profitability improved in the second half.|
+pro|Corporate finance|mergers and acquisitions|ˈmɜːdʒəz ən ˌækwɪˈzɪʃnz|fusions-acquisitions|Deals where companies combine or buy each other.|She works in mergers and acquisitions.|M&A
+fraud|Fraud schemes|asset misappropriation|ˈæset ˌmɪsəˌprəʊpriˈeɪʃn|détournement d'actifs|When an employee steals or misuses company assets.|Asset misappropriation is the most common type of occupational fraud.|
+fraud|Fraud schemes|financial statement fraud|faɪˈnænʃl ˈsteɪtmənt frɔːd|fraude aux états financiers|Deliberately misstating the accounts.|The CFO was charged with financial statement fraud.|
+fraud|Fraud schemes|embezzlement|ɪmˈbezlmənt|détournement de fonds|Stealing money that you were trusted to manage.|The treasurer was convicted of embezzlement.|
+fraud|Fraud schemes|skimming|ˈskɪmɪŋ|vol avant enregistrement|Stealing cash before it is recorded in the books.|Skimming is hard to detect because no entry exists.|
+fraud|Fraud schemes|fraudulent disbursements|ˈfrɔːdjələnt dɪsˈbɜːsmənts|décaissements frauduleux|Company payments made for dishonest purposes.|Fraudulent disbursements include fake invoices.|
+fraud|Fraud schemes|billing scheme|ˈbɪlɪŋ skiːm|fraude à la facturation|Making the company pay false or inflated invoices.|The billing scheme used a fake supplier.|
+fraud|Fraud schemes|shell company|ʃel ˈkʌmpəni|société écran|A company with no real activity, used to hide money.|Payments were sent to a shell company in another country.|
+fraud|Fraud schemes|ghost employee|ɡəʊst ɪmˈplɔɪiː|salarié fictif|A fake person on the payroll.|Two ghost employees shared the same bank account.|
+fraud|Fraud schemes|kickback|ˈkɪkbæk|rétrocommission|A secret payment to someone who helped a deal.|The buyer received kickbacks from the supplier.|
+fraud|Fraud schemes|bribery|ˈbraɪbəri|corruption active, pots-de-vin|Offering money or gifts to influence a decision.|The company was fined for bribery.|
+fraud|Fraud schemes|corruption|kəˈrʌpʃn|corruption|Dishonest use of power for personal gain.|Corruption risks are high in procurement.|
+fraud|Fraud schemes|conflict of interest|ˈkɒnflɪkt əv ˈɪntrəst|conflit d'intérêts|When personal interests could influence professional decisions.|He did not disclose a conflict of interest.|
+fraud|Fraud schemes|money laundering|ˈmʌni ˈlɔːndərɪŋ|blanchiment d'argent|Making illegal money look legal.|The bank reported suspected money laundering.|
+fraud|Fraud schemes|procurement fraud|prəˈkjʊəmənt frɔːd|fraude aux achats|Fraud in the buying of goods and services.|Procurement fraud often involves bid rigging.|
+fraud|Fraud schemes|bid rigging|bɪd ˈrɪɡɪŋ|entente sur les appels d'offres|Suppliers secretly agree who will win a tender.|The investigation uncovered bid rigging.|
+fraud|Fraud schemes|identity theft|aɪˈdentəti θeft|usurpation d'identité|Using someone else's personal details to commit fraud.|Identity theft is growing online.|
+fraud|Fraud schemes|cyberfraud|ˈsaɪbəfrɔːd|cyberfraude|Fraud committed using computers or the internet.|The email was part of a cyberfraud attack.|
+fraud|Fraud schemes|business email compromise|ˈbɪznəs ˈiːmeɪl ˈkɒmprəmaɪz|fraude au président, compromission d'e-mail|Fake emails that trick staff into paying criminals.|A business email compromise changed the supplier's bank details.|
+fraud|Fraud schemes|red flag|red flæɡ|signal d'alerte|A warning sign that something may be wrong.|Round-number payments are a red flag.|
+fraud|Fraud schemes|concealment|kənˈsiːlmənt|dissimulation|Actions taken to hide a fraud.|Concealment included fake documents.|
+fraud|Fraud schemes|collusion|kəˈluːʒn|collusion|Two or more people secretly working together to cheat.|Collusion can defeat segregation of duties.|
+fraud|Fraud schemes|fraud triangle|frɔːd ˈtraɪæŋɡl|triangle de la fraude|Pressure, opportunity and rationalisation.|The fraud triangle explains why people commit fraud.|
+fraud|Fraud schemes|duplicate payment|ˈdjuːplɪkət ˈpeɪmənt|double paiement|The same invoice paid twice.|Data analytics found 40 duplicate payments.|
+fraud|Investigation|fraud examination|frɔːd ɪɡˌzæmɪˈneɪʃn|examen de fraude|A process to resolve fraud allegations from start to finish.|The fraud examination lasted three months.|
+fraud|Investigation|allegation|ˌæləˈɡeɪʃn|allégation|A claim that someone did something wrong, not yet proven.|We received an allegation of bribery.|
+fraud|Investigation|predication|ˌpredɪˈkeɪʃn|fondement de l'enquête|The facts that justify starting an investigation.|There was sufficient predication to open a case.|
+fraud|Investigation|whistleblower|ˈwɪslbləʊə|lanceur d'alerte|A person who reports wrongdoing.|The whistleblower contacted the hotline.|
+fraud|Investigation|hotline|ˈhɒtlaɪn|ligne d'alerte|A channel to report concerns confidentially.|Most frauds are detected through tips and hotlines.|
+fraud|Investigation|chain of custody|tʃeɪn əv ˈkʌstədi|chaîne de traçabilité des preuves|A record of who handled evidence and when.|Break the chain of custody and the evidence may be rejected.|
+fraud|Investigation|evidence preservation|ˈevɪdəns ˌprezəˈveɪʃn|conservation des preuves|Keeping evidence safe and unchanged.|Evidence preservation starts on day one.|
+fraud|Investigation|asset tracing|ˈæset ˈtreɪsɪŋ|traçage des actifs|Following money to find where it went.|Asset tracing led to a property in London.|
+fraud|Investigation|beneficial owner|ˌbenɪˈfɪʃl ˈəʊnə|bénéficiaire effectif|The real person who owns or controls a company.|We could not identify the beneficial owner.|
+fraud|Investigation|interview|ˈɪntəvjuː|entretien|A structured conversation to gather information.|The first interview was with the accounts payable clerk.|
+fraud|Investigation|admission-seeking interview|ədˈmɪʃn ˈsiːkɪŋ ˈɪntəvjuː|entretien de recherche d'aveux|An interview designed to obtain a confession.|The admission-seeking interview is usually the last one.|
+fraud|Investigation|subject|ˈsʌbdʒɪkt|personne visée|The person suspected in an investigation.|The subject denied the allegations.|
+fraud|Investigation|witness|ˈwɪtnəs|témoin|A person who saw or knows something relevant.|Two witnesses confirmed the meeting.|
+fraud|Investigation|findings|ˈfaɪndɪŋz|constats, conclusions|What the investigation discovered.|Our findings are summarised in section 3.|
+fraud|Investigation|investigation report|ɪnˌvestɪˈɡeɪʃn rɪˈpɔːt|rapport d'enquête|The written document presenting the facts found.|The investigation report must be objective.|
+fraud|Investigation|forensic accountant|fəˈrensɪk əˈkaʊntənt|juricomptable, expert-comptable judiciaire|An accountant who investigates financial wrongdoing.|The court appointed a forensic accountant.|
+fraud|Investigation|data analytics|ˈdeɪtə ˌænəˈlɪtɪks|analyse de données|Using software to find patterns in large data sets.|Data analytics flagged unusual payments.|
+fraud|Investigation|anomaly|əˈnɒməli|anomalie|Something that does not follow the normal pattern.|The anomaly appeared every month-end.|
+fraud|Investigation|digital evidence|ˈdɪdʒɪtl ˈevɪdəns|preuve numérique|Evidence stored on computers or phones.|Digital evidence must be imaged by a specialist.|
+fraud|Investigation|testify|ˈtestɪfaɪ|témoigner|To give evidence in court.|The expert will testify next month.|
+fraud|Compliance|anti-money laundering|ˈænti ˈmʌni ˈlɔːndərɪŋ|lutte anti-blanchiment|Rules and controls to stop money laundering.|The bank strengthened its anti-money laundering checks.|AML
+fraud|Compliance|know your customer|nəʊ jɔː ˈkʌstəmə|connaissance client|Checks to verify who a client really is.|KYC checks were not completed.|KYC
+fraud|Compliance|sanctions screening|ˈsæŋkʃnz ˈskriːnɪŋ|filtrage des sanctions|Checking names against sanctions lists.|Sanctions screening flagged the payment.|
+fraud|Compliance|suspicious transaction|səˈspɪʃəs trænˈzækʃn|opération suspecte|A transaction that may be linked to crime.|The suspicious transaction was reported to the authorities.|
+fraud|Compliance|fraud risk assessment|frɔːd rɪsk əˈsesmənt|évaluation des risques de fraude|Identifying where fraud could happen and how likely it is.|The fraud risk assessment is updated every year.|
+fraud|Compliance|corporate governance|ˈkɔːpərət ˈɡʌvənəns|gouvernance d'entreprise|How a company is directed and controlled.|Weak corporate governance allowed the fraud.|
+fraud|Compliance|code of conduct|kəʊd əv ˈkɒndʌkt|code de conduite|Rules for how employees should behave.|All staff must sign the code of conduct.|
+fraud|Compliance|tone at the top|təʊn ət ðə tɒp|exemplarité de la direction|The ethical example set by senior management.|A strong tone at the top reduces fraud.|
+fraud|Compliance|deterrence|dɪˈterəns|dissuasion|Making people less likely to commit fraud.|Visible controls improve deterrence.|

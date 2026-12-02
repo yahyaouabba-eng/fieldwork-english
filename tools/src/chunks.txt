@@ -1,0 +1,69 @@
+# Expressions. Format: track|function|en|fr|when to use
+gen|Réagir|It depends.|Ça dépend.|Réponse prudente quand plusieurs facteurs entrent en jeu.
+gen|Réagir|I don't mind.|Ça m'est égal. / Ça ne me dérange pas.|Pour accepter une option sans préférence.
+gen|Réagir|That makes sense.|C'est logique.|Pour montrer que tu as compris une explication.
+gen|Réagir|It doesn't make sense.|Ça n'a pas de sens.|Pour signaler une incohérence.
+gen|Réagir|No worries.|Pas de souci.|Réponse détendue à un merci ou une excuse.
+gen|Réagir|Fair enough.|C'est juste. / D'accord, je comprends.|Pour accepter l'argument de l'autre.
+gen|Réagir|I see what you mean.|Je vois ce que tu veux dire.|Pour montrer ta compréhension avant de nuancer.
+gen|Réagir|That sounds great.|Ça a l'air super.|Pour accepter une proposition avec enthousiasme.
+gen|Demander|What do you mean?|Qu'est-ce que tu veux dire ?|Pour demander une précision.
+gen|Demander|Could you repeat that, please?|Pourriez-vous répéter, s'il vous plaît ?|Quand tu n'as pas compris à l'oral.
+gen|Demander|Could you speak more slowly?|Pourriez-vous parler plus lentement ?|Indispensable au début, sans honte.
+gen|Demander|How do you say … in English?|Comment dit-on … en anglais ?|Pour combler un trou de vocabulaire.
+gen|Demander|I was wondering if you could help me.|Je me demandais si vous pouviez m'aider.|Demande très polie.
+gen|Demander|Do you mind if I sit here?|Ça vous dérange si je m'assois ici ?|Demander une permission.
+gen|Demander|Would you like to join us?|Voulez-vous vous joindre à nous ?|Invitation polie.
+gen|Demander|Is there anything else?|Y a-t-il autre chose ?|Pour conclure poliment.
+gen|Organiser|Let me know.|Tiens-moi au courant.|À la fin d'un message ou d'une conversation.
+gen|Organiser|I'm looking forward to it.|J'ai hâte.|Pour un événement à venir.
+gen|Organiser|Let's keep in touch.|Restons en contact.|Pour terminer une rencontre.
+gen|Organiser|What time works for you?|Quelle heure te convient ?|Pour fixer un rendez-vous.
+gen|Organiser|I'm running late.|Je suis en retard.|Prévenir d'un retard.
+gen|Organiser|I'll get back to you.|Je reviens vers toi.|Quand tu dois vérifier avant de répondre.
+gen|Opinion|As far as I know, …|Pour autant que je sache, …|Donner une info avec prudence.
+gen|Opinion|In my opinion, …|À mon avis, …|Introduire ton avis.
+gen|Opinion|To be honest, …|Pour être honnête, …|Avant une opinion franche.
+gen|Opinion|I'm not sure about that.|Je n'en suis pas sûr.|Désaccord doux.
+gen|Opinion|I'd rather not.|Je préfère pas.|Refus poli.
+gen|Opinion|It's up to you.|C'est toi qui vois.|Laisser l'autre décider.
+gen|Récit|I used to live in Paris.|J'habitais à Paris avant.|Parler d'une habitude passée.
+gen|Récit|It turned out that …|Il s'est avéré que …|Raconter une découverte.
+gen|Récit|By the way, …|Au fait, …|Changer de sujet.
+gen|Récit|As I said, …|Comme je l'ai dit, …|Revenir sur un point.
+gen|Voyage|I'd like to book a table for two.|Je voudrais réserver une table pour deux.|Restaurant.
+gen|Voyage|Could we have the bill, please?|L'addition, s'il vous plaît.|Restaurant.
+gen|Voyage|I think there's a mistake with my order.|Je crois qu'il y a une erreur dans ma commande.|Réclamation polie.
+gen|Voyage|How do I get to the station?|Comment aller à la gare ?|Demander son chemin.
+gen|Voyage|My flight has been cancelled.|Mon vol a été annulé.|Aéroport.
+gen|Voyage|My luggage hasn't arrived.|Mes bagages ne sont pas arrivés.|Aéroport.
+pro|Constater|Based on our findings, …|Sur la base de nos constats, …|Introduire une conclusion d'audit ou d'enquête.
+pro|Constater|We have identified several discrepancies.|Nous avons identifié plusieurs écarts.|Annoncer des anomalies.
+pro|Constater|This transaction requires further investigation.|Cette transaction nécessite des investigations complémentaires.|Signaler un point non résolu.
+pro|Constater|We were unable to obtain sufficient evidence.|Nous n'avons pas pu obtenir d'éléments probants suffisants.|Limite de travaux.
+pro|Constater|The underlying cause remains unclear.|La cause sous-jacente reste incertaine.|Prudence dans un rapport.
+pro|Constater|The figures do not reconcile.|Les chiffres ne concordent pas.|Rapprochement qui ne tombe pas juste.
+pro|Demander|Could you provide supporting documentation?|Pourriez-vous fournir les pièces justificatives ?|Demande de documents à un client.
+pro|Demander|Could you clarify the nature of this payment?|Pourriez-vous préciser la nature de ce paiement ?|Question d'enquête.
+pro|Demander|Just to clarify, do you mean …?|Pour être sûr de bien comprendre, vous voulez dire … ?|Vérifier en réunion.
+pro|Demander|Would it be possible to receive the ledger by Friday?|Serait-il possible de recevoir le grand livre d'ici vendredi ?|Demande polie avec échéance.
+pro|Présenter|Let me walk you through our findings.|Laissez-moi vous présenter nos constats.|Ouvrir une présentation.
+pro|Présenter|I would like to draw your attention to …|J'aimerais attirer votre attention sur …|Souligner un point clé.
+pro|Présenter|From a financial perspective, …|D'un point de vue financier, …|Cadrer une analyse.
+pro|Présenter|As you can see on this slide, …|Comme vous pouvez le voir sur cette diapositive, …|Présentation.
+pro|Présenter|To sum up, …|Pour résumer, …|Conclure.
+pro|Recommander|We recommend implementing additional controls.|Nous recommandons de mettre en place des contrôles supplémentaires.|Recommandation.
+pro|Recommander|I would suggest that we …|Je suggérerais que nous …|Proposition prudente.
+pro|Recommander|The next step would be to …|L'étape suivante serait de …|Plan d'action.
+pro|Nuancer|I take your point, but …|Je comprends votre argument, mais …|Désaccord professionnel.
+pro|Nuancer|I'm afraid I have to disagree.|Je crains de ne pas être d'accord.|Désaccord poli.
+pro|Nuancer|That's a fair point.|C'est un argument valable.|Reconnaître l'autre.
+pro|Réunion|Can everyone hear me?|Tout le monde m'entend ?|Début d'appel Teams.
+pro|Réunion|Sorry, you broke up a little.|Désolé, la connexion a coupé.|Problème de connexion.
+pro|Réunion|Could you share your screen?|Pourriez-vous partager votre écran ?|Visioconférence.
+pro|Réunion|Let's take this offline.|Voyons ce point en dehors de la réunion.|Reporter un sujet.
+pro|Réunion|I'll follow up by email.|Je ferai un suivi par e-mail.|Fin de réunion.
+pro|Entretien|I have five years of experience in accounting and audit.|J'ai cinq ans d'expérience en comptabilité et audit.|Se présenter.
+pro|Entretien|I'm particularly interested in forensic accounting.|Je m'intéresse particulièrement à la juricomptabilité.|Motivation.
+pro|Entretien|One of my strengths is attention to detail.|L'une de mes forces est le souci du détail.|Qualités.
+pro|Entretien|In my previous role, I was responsible for …|Dans mon poste précédent, j'étais responsable de …|Expérience.

@@ -1,0 +1,199 @@
+# General English words. Format: en|pos|ipa (UK)|fr|example|example FR|note (optional)
+# Selection: high-frequency everyday lemmas useful from A2. Frequency (Zipf) is computed by tools/build_content.py with wordfreq.
+actually|adv|ˈæktʃuəli|en fait, en réalité|Actually, I think the deadline is Friday.|En fait, je crois que l'échéance est vendredi.|Faux ami : « actuellement » se dit currently.
+eventually|adv|ɪˈventʃuəli|finalement, au bout du compte|The auditors eventually found the missing invoices.|Les auditeurs ont finalement retrouvé les factures manquantes.|Faux ami : « éventuellement » se dit possibly.
+already|adv|ɔːlˈredi|déjà|I have already sent the report.|J'ai déjà envoyé le rapport.|
+still|adv|stɪl|encore, toujours|We are still waiting for the bank statement.|Nous attendons toujours le relevé bancaire.|
+yet|adv|jet|encore (négatif), déjà (question)|Have you finished yet?|As-tu déjà fini ?|not yet = pas encore
+almost|adv|ˈɔːlməʊst|presque|The meeting is almost over.|La réunion est presque terminée.|
+enough|det|ɪˈnʌf|assez|We don't have enough evidence.|Nous n'avons pas assez de preuves.|
+although|conj|ɔːlˈðəʊ|bien que|Although it was late, she kept working.|Bien qu'il fût tard, elle a continué à travailler.|
+however|adv|haʊˈevə|cependant|The figures look good. However, cash is low.|Les chiffres semblent bons. Cependant, la trésorerie est faible.|
+whether|conj|ˈweðə|si (alternative)|I don't know whether he will come.|Je ne sais pas s'il viendra.|
+unless|conj|ənˈles|à moins que|We can't pay unless the invoice is approved.|Nous ne pouvons pas payer à moins que la facture soit approuvée.|
+instead|adv|ɪnˈsted|à la place|Let's meet on Monday instead.|Voyons-nous plutôt lundi.|
+maybe|adv|ˈmeɪbi|peut-être|Maybe we should call the client.|Peut-être devrions-nous appeler le client.|
+probably|adv|ˈprɒbəbli|probablement|It will probably rain tomorrow.|Il pleuvra probablement demain.|
+especially|adv|ɪˈspeʃəli|surtout, en particulier|I like London, especially in spring.|J'aime Londres, surtout au printemps.|
+usually|adv|ˈjuːʒuəli|d'habitude|I usually take the metro to work.|D'habitude je prends le métro pour aller au travail.|
+recently|adv|ˈriːsntli|récemment|I have recently changed jobs.|J'ai récemment changé de travail.|
+quite|adv|kwaɪt|assez, plutôt|The test was quite difficult.|Le test était assez difficile.|
+rather|adv|ˈrɑːðə|plutôt|I'd rather stay at home tonight.|Je préfère rester à la maison ce soir.|I'd rather = je préférerais
+though|adv|ðəʊ|pourtant, quand même|It's expensive. I like it, though.|C'est cher. Je l'aime quand même.|
+anyway|adv|ˈeniweɪ|de toute façon, bref|Anyway, let's move on.|Bref, passons à la suite.|
+ago|adv|əˈɡəʊ|il y a (temps)|I arrived two years ago.|Je suis arrivé il y a deux ans.|Toujours après la durée : two years ago.
+during|prep|ˈdjʊərɪŋ|pendant|He called during the meeting.|Il a appelé pendant la réunion.|
+since|prep|sɪns|depuis (un point de départ)|I have worked here since 2021.|Je travaille ici depuis 2021.|Erreur fréquente : since + date, for + durée.
+for|prep|fɔː|depuis, pendant (une durée)|I have lived here for three years.|J'habite ici depuis trois ans.|for + durée
+until|prep|ənˈtɪl|jusqu'à|The office is open until six.|Le bureau est ouvert jusqu'à six heures.|
+against|prep|əˈɡenst|contre|I am against this decision.|Je suis contre cette décision.|
+among|prep|əˈmʌŋ|parmi|Among the invoices, one was fake.|Parmi les factures, l'une était fausse.|
+through|prep|θruː|à travers, par|Let me walk you through the results.|Laissez-moi vous présenter les résultats en détail.|
+across|prep|əˈkrɒs|à travers, de l'autre côté|The bank is across the street.|La banque est de l'autre côté de la rue.|
+behind|prep|bɪˈhaɪnd|derrière|The car park is behind the hotel.|Le parking est derrière l'hôtel.|
+whole|adj|həʊl|entier|I read the whole report.|J'ai lu le rapport entier.|
+own|adj|əʊn|propre (à soi)|She wants to start her own company.|Elle veut créer sa propre entreprise.|
+able|adj|ˈeɪbl|capable|Will you be able to come?|Pourras-tu venir ?|be able to = pouvoir
+likely|adj|ˈlaɪkli|probable|It is likely that prices will rise.|Il est probable que les prix augmentent.|
+available|adj|əˈveɪləbl|disponible|Are you available on Thursday?|Es-tu disponible jeudi ?|
+aware|adj|əˈweə|conscient, au courant|Are you aware of the problem?|Es-tu au courant du problème ?|
+sure|adj|ʃɔː|sûr|I'm not sure about the date.|Je ne suis pas sûr de la date.|
+ready|adj|ˈredi|prêt|Dinner is ready.|Le dîner est prêt.|
+busy|adj|ˈbɪzi|occupé|I'm very busy this week.|Je suis très occupé cette semaine.|
+tired|adj|ˈtaɪəd|fatigué|I'm too tired to go out.|Je suis trop fatigué pour sortir.|
+worried|adj|ˈwʌrid|inquiet|She is worried about her exam.|Elle est inquiète pour son examen.|
+afraid|adj|əˈfreɪd|qui a peur ; désolé|I'm afraid the flight is cancelled.|Je crains que le vol soit annulé.|I'm afraid… = formule polie pour une mauvaise nouvelle
+expensive|adj|ɪkˈspensɪv|cher|London is an expensive city.|Londres est une ville chère.|
+cheap|adj|tʃiːp|bon marché|This hotel is cheap but clean.|Cet hôtel est bon marché mais propre.|
+easy|adj|ˈiːzi|facile|The first exercise is easy.|Le premier exercice est facile.|
+difficult|adj|ˈdɪfɪkəlt|difficile|It's difficult to explain.|C'est difficile à expliquer.|
+important|adj|ɪmˈpɔːtnt|important|This is an important meeting.|C'est une réunion importante.|
+useful|adj|ˈjuːsfl|utile|This app is really useful.|Cette application est vraiment utile.|
+similar|adj|ˈsɪmələ|similaire|The two invoices are very similar.|Les deux factures sont très similaires.|
+different|adj|ˈdɪfrənt|différent|We have different opinions.|Nous avons des avis différents.|
+main|adj|meɪn|principal|What is the main problem?|Quel est le problème principal ?|
+current|adj|ˈkʌrənt|actuel|What is your current job?|Quel est ton poste actuel ?|current = actuel (le vrai sens de « actuel »)
+recent|adj|ˈriːsnt|récent|Can you send me a recent photo?|Peux-tu m'envoyer une photo récente ?|
+whole|adj|həʊl|tout, entier|We spent the whole day in meetings.|Nous avons passé toute la journée en réunion.|
+free|adj|friː|libre ; gratuit|Are you free tonight? The museum is free.|Es-tu libre ce soir ? Le musée est gratuit.|
+late|adj|leɪt|en retard ; tard|Sorry I'm late.|Désolé, je suis en retard.|
+early|adj|ˈɜːli|tôt, en avance|I have an early flight.|J'ai un vol tôt le matin.|
+huge|adj|hjuːdʒ|énorme|They made a huge mistake.|Ils ont fait une énorme erreur.|
+reliable|adj|rɪˈlaɪəbl|fiable|We need reliable data.|Nous avons besoin de données fiables.|
+fair|adj|feə|juste, équitable|That's not fair.|Ce n'est pas juste.|
+clear|adj|klɪə|clair|Is that clear?|Est-ce clair ?|
+wrong|adj|rɒŋ|faux, incorrect|This number is wrong.|Ce chiffre est faux.|
+right|adj|raɪt|correct ; droit|You're right.|Tu as raison.|
+safe|adj|seɪf|en sécurité, sûr|Is it safe to walk here at night?|Est-ce sûr de marcher ici la nuit ?|
+sorry|adj|ˈsɒri|désolé|Sorry, I didn't hear you.|Désolé, je ne t'ai pas entendu.|
+happen|verb|ˈhæpən|arriver, se produire|What happened?|Que s'est-il passé ?|
+become|verb|bɪˈkʌm|devenir|I want to become a forensic accountant.|Je veux devenir expert-comptable judiciaire.|irrégulier : became, become
+seem|verb|siːm|sembler|It seems strange.|Ça semble étrange.|
+mean|verb|miːn|vouloir dire, signifier|What do you mean?|Que veux-tu dire ?|irrégulier : meant, meant
+explain|verb|ɪkˈspleɪn|expliquer|Can you explain the difference?|Peux-tu expliquer la différence ?|explain something to someone (pas explain someone)
+understand|verb|ˌʌndəˈstænd|comprendre|I don't understand the question.|Je ne comprends pas la question.|irrégulier : understood
+remember|verb|rɪˈmembə|se souvenir de|I remember his name.|Je me souviens de son nom.|
+forget|verb|fəˈɡet|oublier|Don't forget your passport.|N'oublie pas ton passeport.|irrégulier : forgot, forgotten
+believe|verb|bɪˈliːv|croire|I believe you.|Je te crois.|
+expect|verb|ɪkˈspekt|s'attendre à|We expect a lot of guests.|Nous attendons beaucoup d'invités.|Faux ami partiel : « attendre quelqu'un » = wait for.
+wait|verb|weɪt|attendre|Wait for me here.|Attends-moi ici.|wait for someone
+hope|verb|həʊp|espérer|I hope you feel better.|J'espère que tu te sens mieux.|
+decide|verb|dɪˈsaɪd|décider|We decided to stay.|Nous avons décidé de rester.|
+choose|verb|tʃuːz|choisir|Choose one option.|Choisis une option.|irrégulier : chose, chosen
+agree|verb|əˈɡriː|être d'accord|I agree with you.|Je suis d'accord avec toi.|Erreur fréquente : « I am agree » est faux.
+allow|verb|əˈlaʊ|permettre, autoriser|Smoking is not allowed.|Il est interdit de fumer.|
+avoid|verb|əˈvɔɪd|éviter|Try to avoid mistakes.|Essaie d'éviter les erreurs.|avoid + -ing : avoid making
+manage|verb|ˈmænɪdʒ|gérer ; réussir à|I managed to finish on time.|J'ai réussi à finir à temps.|
+provide|verb|prəˈvaɪd|fournir|Could you provide more details?|Pourriez-vous fournir plus de détails ?|
+require|verb|rɪˈkwaɪə|exiger, nécessiter|This requires further investigation.|Cela nécessite une enquête approfondie.|
+include|verb|ɪnˈkluːd|inclure|Breakfast is included.|Le petit-déjeuner est inclus.|
+involve|verb|ɪnˈvɒlv|impliquer|The job involves a lot of travel.|Le poste implique beaucoup de déplacements.|
+improve|verb|ɪmˈpruːv|améliorer|I want to improve my English.|Je veux améliorer mon anglais.|
+increase|verb|ɪnˈkriːs|augmenter|Sales increased by 10%.|Les ventes ont augmenté de 10 %.|
+reduce|verb|rɪˈdjuːs|réduire|We need to reduce costs.|Nous devons réduire les coûts.|
+compare|verb|kəmˈpeə|comparer|Compare the two statements.|Compare les deux relevés.|
+check|verb|tʃek|vérifier|Can you check the figures?|Peux-tu vérifier les chiffres ?|
+find out|verb|faɪnd aʊt|découvrir, apprendre|We need to find out what happened.|Nous devons découvrir ce qui s'est passé.|phrasal verb
+look for|verb|lʊk fɔː|chercher|I'm looking for the station.|Je cherche la gare.|
+look forward to|verb|lʊk ˈfɔːwəd tə|avoir hâte de|I look forward to hearing from you.|J'ai hâte d'avoir de vos nouvelles.|toujours suivi de -ing ou d'un nom
+deal with|verb|diːl wɪð|gérer, traiter|I'll deal with it tomorrow.|Je m'en occupe demain.|
+set up|verb|set ʌp|mettre en place, créer|They set up a new company.|Ils ont créé une nouvelle société.|
+carry out|verb|ˈkæri aʊt|effectuer, mener|The team carried out an audit.|L'équipe a mené un audit.|
+point out|verb|pɔɪnt aʊt|souligner, faire remarquer|She pointed out an error.|Elle a signalé une erreur.|
+turn out|verb|tɜːn aʊt|s'avérer|It turned out to be a mistake.|Cela s'est avéré être une erreur.|
+run out of|verb|rʌn aʊt əv|manquer de, être à court de|We ran out of time.|Nous avons manqué de temps.|
+get back to|verb|ɡet bæk tə|revenir vers (quelqu'un)|I'll get back to you tomorrow.|Je reviens vers vous demain.|
+follow up|verb|ˈfɒləʊ ʌp|faire un suivi, relancer|I'm following up on my last email.|Je fais suite à mon dernier e-mail.|
+borrow|verb|ˈbɒrəʊ|emprunter|Can I borrow your pen?|Puis-je emprunter ton stylo ?|borrow from / lend to
+lend|verb|lend|prêter|Can you lend me ten pounds?|Peux-tu me prêter dix livres ?|irrégulier : lent
+spend|verb|spend|dépenser ; passer (du temps)|I spend an hour on the train every day.|Je passe une heure dans le train chaque jour.|irrégulier : spent
+earn|verb|ɜːn|gagner (de l'argent)|How much do you earn?|Combien gagnes-tu ?|
+owe|verb|əʊ|devoir (de l'argent)|You owe me twenty dollars.|Tu me dois vingt dollars.|
+afford|verb|əˈfɔːd|avoir les moyens de|I can't afford a new car.|Je n'ai pas les moyens d'acheter une nouvelle voiture.|
+book|verb|bʊk|réserver|I'd like to book a table for two.|Je voudrais réserver une table pour deux.|
+order|verb|ˈɔːdə|commander|Are you ready to order?|Êtes-vous prêts à commander ?|
+pay|verb|peɪ|payer|Can I pay by card?|Puis-je payer par carte ?|irrégulier : paid
+arrive|verb|əˈraɪv|arriver|What time does the train arrive?|À quelle heure arrive le train ?|arrive at / in (pas arrive to)
+leave|verb|liːv|partir ; laisser|The flight leaves at nine.|Le vol part à neuf heures.|irrégulier : left
+miss|verb|mɪs|manquer, rater|I missed the bus.|J'ai raté le bus.|
+travel|verb|ˈtrævl|voyager|I travel a lot for work.|Je voyage beaucoup pour le travail.|
+complain|verb|kəmˈpleɪn|se plaindre|He complained about the noise.|Il s'est plaint du bruit.|
+suggest|verb|səˈdʒest|suggérer|I suggest that we start now.|Je suggère que nous commencions maintenant.|suggest + -ing ou that (pas suggest someone to)
+recommend|verb|ˌrekəˈmend|recommander|We recommend implementing additional controls.|Nous recommandons de mettre en place des contrôles supplémentaires.|
+offer|verb|ˈɒfə|offrir, proposer|They offered me the job.|Ils m'ont proposé le poste.|
+apply|verb|əˈplaɪ|postuler ; s'appliquer|I applied for a job in Dubai.|J'ai postulé à un emploi à Dubaï.|apply for a job
+hire|verb|ˈhaɪə|embaucher ; louer|The firm is hiring analysts.|Le cabinet embauche des analystes.|
+quit|verb|kwɪt|quitter, démissionner|She quit her job last year.|Elle a quitté son emploi l'année dernière.|
+achieve|verb|əˈtʃiːv|atteindre, réaliser|We achieved our goals.|Nous avons atteint nos objectifs.|
+fail|verb|feɪl|échouer|The payment failed.|Le paiement a échoué.|
+succeed|verb|səkˈsiːd|réussir|She succeeded in passing the exam.|Elle a réussi l'examen.|succeed in + -ing
+prove|verb|pruːv|prouver|Can you prove it?|Peux-tu le prouver ?|
+notice|verb|ˈnəʊtɪs|remarquer|Did you notice anything strange?|As-tu remarqué quelque chose d'étrange ?|Faux ami : « notice » (nom) = avis, préavis, pas mode d'emploi.
+realise|verb|ˈriːəlaɪz|se rendre compte|I realised I was wrong.|Je me suis rendu compte que j'avais tort.|Faux ami : « réaliser un projet » = carry out.
+deny|verb|dɪˈnaɪ|nier|He denied everything.|Il a tout nié.|
+admit|verb|ədˈmɪt|admettre, avouer|She admitted her mistake.|Elle a admis son erreur.|
+hide|verb|haɪd|cacher|He tried to hide the losses.|Il a essayé de cacher les pertes.|irrégulier : hid, hidden
+steal|verb|stiːl|voler (dérober)|Someone stole my wallet.|Quelqu'un a volé mon portefeuille.|irrégulier : stole, stolen
+trust|verb|trʌst|faire confiance|I trust my team.|Je fais confiance à mon équipe.|
+share|verb|ʃeə|partager|Can you share your screen?|Peux-tu partager ton écran ?|
+attend|verb|əˈtend|assister à|I attended the meeting.|J'ai assisté à la réunion.|Faux ami : « attendre » = wait.
+join|verb|dʒɔɪn|rejoindre|Do you want to join us?|Veux-tu te joindre à nous ?|
+mind|verb|maɪnd|déranger, gêner|I don't mind.|Ça m'est égal.|Do you mind if…? = Ça vous dérange si… ?
+matter|verb|ˈmætə|importer, compter|It doesn't matter.|Ce n'est pas grave.|
+depend|verb|dɪˈpend|dépendre|It depends on the price.|Ça dépend du prix.|depend on (pas of)
+wonder|verb|ˈwʌndə|se demander|I was wondering if you could help me.|Je me demandais si vous pouviez m'aider.|
+used to|verb|ˈjuːst tə|avoir l'habitude de (passé)|I used to live in Paris.|J'habitais à Paris avant.|Habitude passée terminée.
+issue|noun|ˈɪʃuː|problème, question|We have an issue with the payment.|Nous avons un problème avec le paiement.|Faux ami : « issue » (sortie) = exit, way out.
+reason|noun|ˈriːzn|raison|What's the reason for the delay?|Quelle est la raison du retard ?|
+purpose|noun|ˈpɜːpəs|but, objectif|What is the purpose of this payment?|Quel est l'objet de ce paiement ?|
+advice|noun|ədˈvaɪs|conseil(s)|Can you give me some advice?|Peux-tu me donner des conseils ?|Indénombrable : pas « an advice ».
+information|noun|ˌɪnfəˈmeɪʃn|information(s)|I need more information.|J'ai besoin de plus d'informations.|Indénombrable : pas « informations ».
+evidence|noun|ˈevɪdəns|preuve(s)|There is no evidence of fraud.|Il n'y a aucune preuve de fraude.|Indénombrable. Faux ami : « évidence » = obviousness.
+knowledge|noun|ˈnɒlɪdʒ|connaissance(s)|She has a good knowledge of IFRS.|Elle a une bonne connaissance des IFRS.|
+experience|noun|ɪkˈspɪəriəns|expérience|I have five years of experience.|J'ai cinq ans d'expérience.|
+skill|noun|skɪl|compétence|Communication is a key skill.|La communication est une compétence clé.|
+goal|noun|ɡəʊl|objectif|My goal is to work abroad.|Mon objectif est de travailler à l'étranger.|
+deadline|noun|ˈdedlaɪn|date limite, échéance|The deadline is next Monday.|L'échéance est lundi prochain.|
+meeting|noun|ˈmiːtɪŋ|réunion|The meeting starts at ten.|La réunion commence à dix heures.|
+colleague|noun|ˈkɒliːɡ|collègue|My colleague is from Nigeria.|Mon collègue vient du Nigeria.|
+manager|noun|ˈmænɪdʒə|responsable, manager|I need to ask my manager.|Je dois demander à mon responsable.|
+company|noun|ˈkʌmpəni|entreprise, société|She works for a big company.|Elle travaille pour une grande entreprise.|
+customer|noun|ˈkʌstəmə|client (commerce)|The customer wants a refund.|Le client veut un remboursement.|
+client|noun|ˈklaɪənt|client (services)|We are meeting the client today.|Nous voyons le client aujourd'hui.|
+salary|noun|ˈsæləri|salaire|The salary is paid monthly.|Le salaire est versé mensuellement.|
+receipt|noun|rɪˈsiːt|reçu, ticket de caisse|Can I have a receipt, please?|Puis-je avoir un reçu, s'il vous plaît ?|Le « p » ne se prononce pas.
+bill|noun|bɪl|addition ; facture|Could we have the bill, please?|L'addition, s'il vous plaît.|
+change|noun|tʃeɪndʒ|monnaie ; changement|Keep the change.|Gardez la monnaie.|
+cash|noun|kæʃ|espèces ; trésorerie|Do you accept cash?|Acceptez-vous les espèces ?|
+amount|noun|əˈmaʊnt|montant|The amount is wrong.|Le montant est faux.|
+price|noun|praɪs|prix|The price includes VAT.|Le prix comprend la TVA.|
+cost|noun|kɒst|coût|What's the total cost?|Quel est le coût total ?|
+loan|noun|ləʊn|prêt (emprunt)|They took out a bank loan.|Ils ont contracté un prêt bancaire.|
+journey|noun|ˈdʒɜːni|trajet, voyage|How was your journey?|Comment s'est passé ton trajet ?|Faux ami : « journée » = day.
+flight|noun|flaɪt|vol (avion)|My flight was delayed.|Mon vol a été retardé.|
+luggage|noun|ˈlʌɡɪdʒ|bagages|My luggage is lost.|Mes bagages sont perdus.|Indénombrable.
+ticket|noun|ˈtɪkɪt|billet|I bought a return ticket.|J'ai acheté un billet aller-retour.|
+room|noun|ruːm|chambre ; pièce ; place|Is there room for one more?|Y a-t-il de la place pour une personne de plus ?|
+neighbour|noun|ˈneɪbə|voisin|My neighbour is very friendly.|Mon voisin est très sympathique.|
+health|noun|helθ|santé|Sleep is important for your health.|Le sommeil est important pour la santé.|
+weather|noun|ˈweðə|temps (météo)|The weather is nice today.|Il fait beau aujourd'hui.|
+mistake|noun|mɪˈsteɪk|erreur|I made a mistake.|J'ai fait une erreur.|make a mistake (pas do)
+opinion|noun|əˈpɪnjən|avis, opinion|In my opinion, it's too risky.|À mon avis, c'est trop risqué.|
+choice|noun|tʃɔɪs|choix|We have no choice.|Nous n'avons pas le choix.|
+chance|noun|tʃɑːns|occasion ; probabilité|There's a good chance it will work.|Il y a de bonnes chances que ça marche.|Faux ami partiel : « chance » (luck) = luck.
+risk|noun|rɪsk|risque|The risk is low.|Le risque est faible.|
+result|noun|rɪˈzʌlt|résultat|The results are encouraging.|Les résultats sont encourageants.|
+level|noun|ˈlevl|niveau|What is your level of English?|Quel est ton niveau d'anglais ?|
+rule|noun|ruːl|règle|You must follow the rules.|Tu dois respecter les règles.|
+law|noun|lɔː|loi ; droit|It's against the law.|C'est illégal.|
+fact|noun|fækt|fait|In fact, the payment was never made.|En fait, le paiement n'a jamais été effectué.|
+source|noun|sɔːs|source|What is the source of this information?|Quelle est la source de cette information ?|
+detail|noun|ˈdiːteɪl|détail|Pay attention to the details.|Fais attention aux détails.|
+support|noun|səˈpɔːt|soutien, assistance|Thank you for your support.|Merci pour ton soutien.|Faux ami : « supporter » (tolérer) = stand, bear.
+appointment|noun|əˈpɔɪntmənt|rendez-vous (officiel)|I have a doctor's appointment.|J'ai rendez-vous chez le médecin.|Faux ami : « appointements » = salary.
+schedule|noun|ˈʃedjuːl|emploi du temps, planning|My schedule is very busy.|Mon emploi du temps est très chargé.|
+improvement|noun|ɪmˈpruːvmənt|amélioration|There is a clear improvement.|Il y a une nette amélioration.|
+behaviour|noun|bɪˈheɪvjə|comportement|His behaviour was suspicious.|Son comportement était suspect.|
+truth|noun|truːθ|vérité|Tell me the truth.|Dis-moi la vérité.|
+lie|noun|laɪ|mensonge|That's a lie.|C'est un mensonge.|tell a lie
+trouble|noun|ˈtrʌbl|ennuis, difficulté|I had trouble finding the hotel.|J'ai eu du mal à trouver l'hôtel.|have trouble + -ing

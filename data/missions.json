@@ -1,0 +1,111 @@
+[
+  {
+    "id": "suspicious-invoice",
+    "track": "fraud",
+    "case": "CASE 014",
+    "place": "Dubai",
+    "title": "The Suspicious Invoice",
+    "brief": "A supplier invoice was paid last week. The finance manager thinks something is wrong. Examine the invoice, find the red flags and report your findings.",
+    "briefFr": "Une facture fournisseur a été payée la semaine dernière. Le responsable financier pense que quelque chose cloche. Examine la facture, trouve les signaux d'alerte et présente tes constats.",
+    "steps": [
+      {
+        "type": "dialogue",
+        "speaker": "Omar Haddad · Finance Manager",
+        "line": "Thanks for coming. We paid this invoice from Northgate Supplies, but nobody in operations remembers ordering anything. Could you have a look?",
+        "lineFr": "Merci d'être venu. Nous avons payé cette facture de Northgate Supplies, mais personne aux opérations ne se souvient d'avoir commandé quoi que ce soit. Pourrais-tu y jeter un œil ?",
+        "options": [
+          { "en": "Of course. Could you provide the supporting documentation?", "ok": true, "why": "Réponse professionnelle : tu acceptes et tu demandes les pièces justificatives." },
+          { "en": "Yes, I look it now.", "ok": false, "why": "Incorrect : on dit « I'll have a look now » ou « I'll look at it now »." },
+          { "en": "Of course. The invoice is fraud.", "ok": false, "why": "Trop tôt pour conclure : une allégation n'est pas une preuve." }
+        ]
+      },
+      {
+        "type": "invoice",
+        "intro": "Promène la loupe sur la facture. Quatre indices sont cachés.",
+        "invoice": {
+          "supplier": "NORTHGATE SUPPLIES LTD",
+          "address": "PO Box 2291, Dubai, UAE",
+          "number": "INV-20391",
+          "date": "30 Nov 2026",
+          "terms": "Immediate payment",
+          "line": "Consulting services (Q4)",
+          "amount": "AED 49,800.00",
+          "threshold": "AED 50,000.00",
+          "iban": "AE07 0331 9921 4410"
+        },
+        "clues": [
+          { "field": "trn", "label": "TRN missing", "question": "What is the red flag here?", "options": ["No tax registration number", "Wrong date format", "Duplicate payment"], "answer": 0, "explain": "Une facture émiratie doit porter le numéro d'enregistrement TVA (TRN). Son absence suggère un fournisseur fictif, une possible shell company." },
+          { "field": "amount", "label": "Just below threshold", "question": "How do we call this pattern?", "options": ["Rounding error", "Just-below-threshold amount", "Kickback"], "answer": 1, "explain": "49 800 AED, juste sous le seuil d'approbation de 50 000 AED : classique dans les fraudulent disbursements pour éviter une seconde validation." },
+          { "field": "iban", "label": "Bank details changed", "question": "The supplier's bank account was changed three days before payment. This is typical of…", "options": ["Business email compromise", "Revenue recognition", "Sampling"], "answer": 0, "explain": "Un changement d'IBAN juste avant un paiement est un signal typique de business email compromise ou de détournement." },
+          { "field": "line", "label": "Vague description", "question": "\"Consulting services (Q4)\" with no purchase order is…", "options": ["A material misstatement", "A vague description with no supporting documentation", "A going concern issue"], "answer": 1, "explain": "Une description vague sans bon de commande ni preuve de prestation est un signal d'alerte : il faut demander les justificatifs." }
+        ]
+      },
+      {
+        "type": "report",
+        "prompt": "Omar asks: \"So, what did you find?\" Choose the best opening.",
+        "promptFr": "Omar demande : « Alors, qu'as-tu trouvé ? » Choisis la meilleure ouverture.",
+        "options": [
+          { "en": "Based on our findings, we have identified several red flags that require further investigation.", "ok": true, "why": "Factuel, prudent, professionnel : on parle de signaux d'alerte, pas encore de fraude prouvée." },
+          { "en": "Northgate is a fraud and somebody stole the money.", "ok": false, "why": "Trop affirmatif : on ne conclut pas à la fraude sans preuves suffisantes." },
+          { "en": "I have find four problems in the invoice.", "ok": false, "why": "Grammaire : « I have found » (participe passé)." }
+        ],
+        "speak": "Let me walk you through our findings."
+      }
+    ]
+  },
+  {
+    "id": "dinner-in-soho",
+    "track": "gen",
+    "case": "CASE 003",
+    "place": "London · Soho",
+    "title": "Dinner for two",
+    "brief": "You are having dinner in a busy restaurant in London. Book, order and solve a problem politely.",
+    "briefFr": "Tu dînes dans un restaurant animé de Londres. Réserve, commande et règle un problème poliment.",
+    "steps": [
+      {
+        "type": "dialogue",
+        "speaker": "James · Waiter",
+        "line": "Good evening! Do you have a reservation?",
+        "lineFr": "Bonsoir ! Avez-vous une réservation ?",
+        "options": [
+          { "en": "Yes, I booked a table for two under the name Ouabba.", "ok": true, "why": "Parfait : « book a table for two » et « under the name » (au nom de)." },
+          { "en": "Yes, I reserved two persons.", "ok": false, "why": "On réserve une table, pas des personnes : « a table for two »." },
+          { "en": "Good evening, I have a booking of two.", "ok": false, "why": "Peu naturel : dis « a table for two »." }
+        ]
+      },
+      {
+        "type": "dialogue",
+        "speaker": "James · Waiter",
+        "line": "Are you ready to order?",
+        "lineFr": "Êtes-vous prêts à commander ?",
+        "options": [
+          { "en": "Yes, I'd like the fish, please.", "ok": true, "why": "« I'd like… » est la formule polie standard." },
+          { "en": "Yes, I want fish.", "ok": false, "why": "Compréhensible mais abrupt : préfère « I'd like »." },
+          { "en": "Yes, give me the fish.", "ok": false, "why": "Trop direct, impoli en anglais britannique." }
+        ]
+      },
+      {
+        "type": "dialogue",
+        "speaker": "James · Waiter",
+        "line": "Here you are, the chicken. Enjoy your meal!",
+        "lineFr": "Voici le poulet. Bon appétit !",
+        "options": [
+          { "en": "Sorry, I think there's a mistake. I ordered the fish.", "ok": true, "why": "Poli et clair : « I think there's a mistake » adoucit la réclamation." },
+          { "en": "This is not my order, you are wrong.", "ok": false, "why": "Trop accusateur : « you are wrong » sonne agressif." },
+          { "en": "Sorry, I have commanded the fish.", "ok": false, "why": "Faux ami : commander (au restaurant) = to order." }
+        ]
+      },
+      {
+        "type": "report",
+        "prompt": "At the end of the meal, ask for the bill.",
+        "promptFr": "À la fin du repas, demande l'addition.",
+        "options": [
+          { "en": "Could we have the bill, please?", "ok": true, "why": "Formule britannique naturelle (« the check » en américain)." },
+          { "en": "The addition, please.", "ok": false, "why": "Faux ami : l'addition = the bill." },
+          { "en": "I want to pay now the bill.", "ok": false, "why": "Ordre des mots : « I'd like to pay the bill now »." }
+        ],
+        "speak": "Could we have the bill, please?"
+      }
+    ]
+  }
+]
