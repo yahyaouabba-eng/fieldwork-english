@@ -81,8 +81,9 @@ p, .p { font-size: 14px; line-height: 1.45; color: var(--ink2); }
 
 /* Planning */
 .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
-.week > div { text-align: center; padding: 8px 0; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
-.week > div.today { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.week > * { color: inherit; font: inherit; text-align: center; padding: 8px 0; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.week > .today { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.week > .future { opacity: .45; }
 .week .l { font-size: 11px; font-weight: 600; opacity: .7; } .week .n { font-size: 16px; font-weight: 800; } .week .s { height: 16px; font-size: 11px; font-weight: 800; }
 .task { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-top: 8px; }
 .task.carried { border-color: var(--acc); }

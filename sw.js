@@ -1,5 +1,5 @@
 // Offline support: app shell and content are cached on first visit, then served from cache.
-const VERSION = 'fieldwork-v1.0.0';
+const VERSION = 'fieldwork-v1.1.0';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/engine.js', './js/fsrs.js', './js/planning.js', './js/store.js', './js/speech.js',

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { review, newCard, retrievability, intervalDays } from '../js/fsrs.js';
-import { defaultState, buildSession, answer, itemStatus, pickNew, DAY, estimateLevel, rankFor } from '../js/engine.js';
-import { ensurePlan, completeTask, toggleTask, planProgress } from '../js/planning.js';
+import { defaultState, buildSession, answer, itemStatus, pickNew, DAY, estimateLevel, rankFor, dayJournal, dayKey } from '../js/engine.js';
+import { ensurePlan, completeTask, toggleTask, planProgress, weekStrip } from '../js/planning.js';
 
 const T0 = new Date(2026, 11, 2, 8, 0).getTime();
 const items = Array.from({ length: 40 }, (_, i) => ({
@@ -105,4 +105,31 @@ test('level and rank helpers', () => {
   assert.equal(estimateLevel(0).level, 'A1');
   assert.equal(estimateLevel(1200).level, 'B1');
   assert.equal(rankFor(35).name, 'Associate Investigator');
+});
+
+test('Journal: rebuilds what was learned, reviewed and missed on a given day', () => {
+  const s = defaultState(T0);
+  answer(s, { kind: 'learn', id: 'w1', dir: 'r' }, 3, T0);
+  answer(s, { kind: 'flash', id: 'w2', dir: 'r' }, 1, T0 + 1000);
+  const d2 = T0 + DAY;
+  answer(s, { kind: 'flash', id: 'w1', dir: 'r' }, 3, d2);
+  answer(s, { kind: 'learn', id: 'w3', dir: 'r' }, 4, d2 + 1000);
+  const j1 = dayJournal(s, dayKey(T0));
+  assert.deepEqual(j1.learned.sort(), ['w1', 'w2']);
+  assert.deepEqual(j1.errors, ['w2']);
+  const j2 = dayJournal(s, dayKey(d2));
+  assert.deepEqual(j2.learned, ['w3']);
+  assert.deepEqual(j2.reviewed, ['w1']);
+  assert.equal(j2.answers, 2); assert.equal(j2.ok, 2);
+  assert.equal(dayJournal(s, dayKey(T0 + 5 * DAY)).answers, 0);
+});
+
+test('Week strip: previous week is reachable and past days with activity are marked', () => {
+  const s = defaultState(T0);
+  answer(s, { kind: 'learn', id: 'w1', dir: 'r' }, 3, T0 - 7 * DAY);
+  const prev = weekStrip(s, T0, -1);
+  assert.equal(prev.length, 7);
+  assert.ok(prev.every(d => d.key < dayKey(T0)));
+  assert.equal(prev.find(d => d.key === dayKey(T0 - 7 * DAY)).status, 'partial');
+  assert.ok(weekStrip(s, T0, 0).some(d => d.status === 'today'));
 });

@@ -74,11 +74,11 @@ export function planProgress(plan) {
   return { done, total: plan.tasks.length, closed: plan.tasks.length > 0 && done === plan.tasks.length };
 }
 
-/** Status of the last 7 days for the week strip: 'ok' | 'partial' | 'none' | 'today' | 'future'. */
-export function weekStrip(state, now = Date.now()) {
-  const d = new Date(now);
-  const monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)).getTime();
+/** Status of the 7 days of a week (offset 0 = current week, -1 = previous): 'ok' | 'partial' | 'none' | 'today' | 'future'. */
+export function weekStrip(state, now = Date.now(), offset = 0) {
   const today = dayKey(now);
+  const d = new Date(now + offset * 7 * DAY);
+  const monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)).getTime();
   return Array.from({ length: 7 }, (_, i) => {
     const ts = monday + i * DAY + 3600000; // +1h guards against DST edges
     const k = dayKey(ts);
@@ -87,6 +87,7 @@ export function weekStrip(state, now = Date.now()) {
     if (k === today) status = 'today';
     else if (k > today) status = 'future';
     else if (p) status = planProgress(p).closed ? 'ok' : 'partial';
-    return { key: k, date: new Date(ts).getDate(), letter: 'LMMJVSD'[i], status };
+    else if (state.days[k]) status = 'partial';
+    return { key: k, date: new Date(ts).getDate(), month: new Date(ts).getMonth(), letter: 'LMMJVSD'[i], status };
   });
 }

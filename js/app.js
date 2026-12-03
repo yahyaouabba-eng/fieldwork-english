@@ -1,6 +1,6 @@
 // Fieldwork: app shell, tabs and screens.
 import { load, save as persist, requestPersistence, exportBlob, parseImport, reset } from './store.js';
-import { buildSession, counts, itemStatus, dueKeys, dayKey, weeklyProduced, streakDays, estimateLevel, rankFor, RANKS, markKnown, newRemainingToday, DAY } from './engine.js';
+import { buildSession, canBuild, counts, itemStatus, dueKeys, dayKey, weeklyProduced, streakDays, estimateLevel, rankFor, RANKS, markKnown, newRemainingToday, dayJournal, DAY } from './engine.js';
 import { ensurePlan, completeTask, toggleTask, planProgress, weekStrip } from './planning.js';
 import { runSession, runHandsFree, runShadow, popClue, alertToast } from './session.js';
 import { runMission, missionProgress, nextMission } from './missions.js';
@@ -10,7 +10,7 @@ import { englishVoices, setPreferred, speak } from './speech.js';
 const $app = document.getElementById('app');
 let state = load();
 let items = [], byId = new Map(), missions = [];
-let tab = 'today', sub = null, minutes = 10, libQuery = '', libFilter = 'all';
+let tab = 'today', sub = null, minutes = 10, libQuery = '', libFilter = 'all', weekOff = 0;
 
 const ICON = {
   today: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -53,6 +53,7 @@ async function boot() {
     },
     onAdd: id => {
       state.cards[id + ':r'] = { s: 0, d: 0, reps: 0, lapses: 0, last: 0, due: Date.now(), state: 'new' };
+      const p = plan(); p.added = [...new Set([...(p.added || []), id])];
       save(); alertToast('Ajouté au dossier : à réviser dès la prochaine séance');
     },
   });
@@ -63,7 +64,12 @@ async function boot() {
   render();
 }
 
-function plan() { return ensurePlan(state, { missionAvailable: !!nextMission(state, missions) }); }
+function plan() {
+  const p = ensurePlan(state, { missionAvailable: !!nextMission(state, missions) });
+  // remember the expression shown that day, so the journal can show it again later
+  if (!p.chunk && items.length) p.chunk = chunkForDay(p.day).id;
+  return p;
+}
 
 function render() {
   const p = plan();
@@ -96,6 +102,10 @@ const ACTIONS = {
   say: el => speak(el.dataset.v),
   lib: el => { libFilter = el.dataset.v; render(); },
   chunk: () => runTask('chunk'),
+  day: el => { tab = 'plan'; sub = 'day:' + el.dataset.v; render(); window.scrollTo(0, 0); },
+  wk: el => { weekOff = Math.min(0, weekOff + +el.dataset.v); render(); },
+  replay: el => replayDay(el.dataset.v),
+  relisten: el => { const ids = dayItems(el.dataset.v); runHandsFree(ctx(), ids.map(id => byId.get(id)), null); },
 };
 
 function bind() {
@@ -144,11 +154,12 @@ function moment(v) {
   if (v === 'intense') return startSession('standard', 30);
 }
 
-function chunkOfDay(track) {
-  const pool = items.filter(it => it.type === 'chunk' && (!track || it.track === track));
-  const n = Math.floor(Date.now() / DAY);
-  return pool[n % pool.length];
+function chunkForDay(key) {
+  const pool = items.filter(it => it.type === 'chunk');
+  const [y, m, d] = key.split('-').map(Number);
+  return pool[Math.floor(Date.UTC(y, m - 1, d) / DAY) % pool.length];
 }
+function chunkOfDay() { return byId.get(plan().chunk) || chunkForDay(dayKey()); }
 
 function runTask(kind) {
   if (kind === 'reviews') return startSession('reviews-only', 10, undefined, 'reviews');
@@ -213,15 +224,17 @@ function today() {
 }
 
 function planning() {
+  if (sub && sub.startsWith('day:')) return dayView(sub.slice(4));
   const p = plan();
   const pp = planProgress(p);
-  const wk = weekStrip(state);
+  const wk = weekStrip(state, Date.now(), weekOff);
   const carried = p.tasks.filter(t => t.carried && !t.done).length;
   const hour = new Date().getHours();
   return `
   <div class="row between"><div><div class="eyebrow">Planning · ${esc(dateLabel())}</div><h1 class="mt4">${hour >= 19 ? 'Bilan du jour' : 'Ordre de mission'}</h1></div>
     <div style="text-align:right"><div style="font-size:22px;font-weight:800">${pp.done}<span class="muted" style="font-size:15px">/${pp.total}</span></div><div class="small muted">pointées</div></div></div>
-  <div class="week">${wk.map(d => `<div class="${d.status === 'today' ? 'today' : ''}"><div class="l">${d.letter}</div><div class="n">${d.date}</div><div class="s" style="color:${d.status === 'ok' ? 'var(--ok)' : 'var(--acc)'}">${d.status === 'ok' ? '✓' : d.status === 'partial' ? '↻' : d.status === 'today' ? '●' : ''}</div></div>`).join('')}</div>
+  <div class="row between mt12"><button class="chip" data-a="wk" data-v="-1">‹ Semaine</button><span class="small muted">${weekOff ? monthLabel(wk) : 'Touche un jour pour le revoir'}</span><button class="chip" data-a="wk" data-v="1" ${weekOff ? '' : 'disabled style="opacity:.35"'}>Semaine ›</button></div>
+  <div class="week">${wk.map(d => `<button ${d.status === 'future' ? 'disabled' : `data-a="day" data-v="${d.key}"`} class="${d.status === 'today' ? 'today' : ''} ${d.status === 'future' ? 'future' : ''}"><div class="l">${d.letter}</div><div class="n">${d.date}</div><div class="s" style="color:${d.status === 'ok' ? 'var(--ok)' : 'var(--acc)'}">${d.status === 'ok' ? '✓' : d.status === 'partial' ? '↻' : d.status === 'today' ? '●' : ''}</div></button>`).join('')}</div>
   ${carried ? `<div class="notice mt12"><span style="font-size:20px">↻</span>${carried} tâche${carried > 1 ? 's' : ''} reportée${carried > 1 ? 's' : ''}. Elle${carried > 1 ? 's passent' : ' passe'} en premier, rien n'est perdu.${p.lightened >= 2 ? ' Journée allégée automatiquement.' : ''}</div>` : ''}
   <div class="mt8">${p.tasks.map(t => `
     <div class="task ${t.done ? 'done' : ''} ${t.carried && !t.done ? 'carried' : ''}">
@@ -233,6 +246,59 @@ function planning() {
     <span class="stamp ${pp.closed ? 'closed' : ''}">CASE CLOSED</span>
     <div class="small muted" style="line-height:1.4">${pp.closed ? 'Journée bouclée. Bravo, enquêteur.' : `Pointe les ${pp.total} tâches pour tamponner ta journée. Ce qui reste passera demain.`}</div></div>
   <p class="small muted mt12">Les tâches se pointent toutes seules quand tu termines l'exercice. Tu peux aussi les cocher à la main.</p>`;
+}
+
+function monthLabel(wk) {
+  const f = k => new Date(k + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  return `${f(wk[0].key)} – ${f(wk[6].key)}`;
+}
+
+/** Every item worth revisiting for a day: learned, reviewed, added with the loupe, plus the expression of the day. */
+function dayItems(key) {
+  const p = state.plans[key] || {};
+  const j = dayJournal(state, key);
+  const chunk = byId.get(p.chunk) || chunkForDay(key);
+  return [...new Set([...j.learned, ...j.reviewed, ...(p.added || []), chunk && chunk.id])].filter(id => id && byId.has(id));
+}
+
+function replayDay(key) {
+  const q = [];
+  dayItems(key).slice(0, 30).forEach((id, i) => {
+    const it = byId.get(id);
+    if (!state.cards[id + ':r'] && !state.known[id]) { q.push({ kind: 'learn', id, dir: 'r' }); q.push({ kind: 'flash', id, dir: 'r', again: true }); return; }
+    q.push({ kind: it.ex && i % 3 === 1 ? 'listen' : 'flash', id, dir: 'r' });
+    if (state.cards[id + ':p']) q.push({ kind: canBuild(it) && i % 2 === 0 ? 'build' : 'flash', id, dir: 'p' });
+  });
+  if (!q.length) return alertToast('Rien à refaire pour ce jour-là.');
+  runSession(ctx(), { queue: q, mode: 'standard', task: null });
+}
+
+function dayView(key) {
+  const p = state.plans[key];
+  const j = dayJournal(state, key);
+  const chunk = byId.get(p && p.chunk) || chunkForDay(key);
+  const added = ((p && p.added) || []).filter(id => byId.has(id));
+  const isToday = key === dayKey();
+  const date = new Date(key + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const pct = j.answers ? Math.round(100 * j.ok / j.answers) : 0;
+  const row = id => { const it = byId.get(id); return `<div class="card mt8 tight"><div class="row between gap8"><div><span style="font-weight:700;font-size:16px">${lw(it.en)}</span> <span class="small muted">${esc(it.pos || '')}</span></div><button data-a="say" data-v="${esc(it.en)}" aria-label="Écouter">🔊</button></div>
+    <div class="small" style="color:var(--ink2)">${esc(it.fr)}${it.ipa ? ` · <span class="mono">/${esc(it.ipa)}/</span>` : ''}</div>${it.ex ? `<div class="small muted mt4">${esc(it.ex)}</div>` : ''}</div>`; };
+  const section = (title, ids) => ids.length ? `<h3>${title} · ${ids.length}</h3>${ids.map(row).join('')}` : '';
+  const errs = new Set(j.errors);
+  const empty = !j.answers && !added.length;
+  return `<button class="stop" data-a="back">‹ Planning</button>
+  <div class="eyebrow mt8">Journal${isToday ? ' · aujourd\'hui' : ''}</div><h1 class="mt4" style="text-transform:capitalize">${esc(date)}</h1>
+  ${p ? `<div class="mt8">${p.tasks.map(t => `<div class="row gap8 small mt4"><span style="width:18px;font-weight:800;color:${t.done ? 'var(--ok)' : 'var(--acc)'}">${t.done ? '✓' : '↻'}</span><span class="grow ${t.done ? '' : 'muted'}">${esc(t.label)}${t.done ? '' : isToday ? ' · à faire' : ' · reportée au lendemain'}</span></div>`).join('')}</div>` : ''}
+  ${j.answers ? `<div class="row gap8 mt12"><div class="card tight grow" style="text-align:center"><div style="font-size:22px;font-weight:800">${j.learned.length}</div><div class="small muted">nouveaux</div></div><div class="card tight grow" style="text-align:center"><div style="font-size:22px;font-weight:800">${j.reviewed.length}</div><div class="small muted">révisés</div></div><div class="card tight grow" style="text-align:center"><div style="font-size:22px;font-weight:800">${pct} %</div><div class="small muted">réussite</div></div></div>` : ''}
+  ${chunk ? `<div class="card mt12"><div class="row between"><div class="small muted" style="font-weight:700">EXPRESSION DU JOUR</div><button data-a="say" data-v="${esc(chunk.en)}">🔊</button></div>
+    <div style="font-size:18px;font-weight:650;margin-top:6px">“${lw(chunk.en)}”</div><div class="small muted mt4">${esc(chunk.fr)}</div>${chunk.note ? `<div class="small mt4" style="color:var(--ink2)">${esc(chunk.note)}</div>` : ''}</div>` : ''}
+  ${empty ? `<div class="notice mt12"><span style="font-size:20px">🗂</span>${isToday ? 'Rien d\'étudié encore aujourd\'hui.' : 'Aucune séance enregistrée ce jour-là.'} Tu peux quand même réviser l'expression du jour.</div>` : ''}
+  <div class="row gap8 mt16"><button class="btn accent grow" data-a="replay" data-v="${key}">▶ Refaire la séance</button><button class="btn ghost" data-a="relisten" data-v="${key}">🎧 Réécouter</button></div>
+  <p class="small muted mt8">Refaire la séance compte comme des révisions : tes réponses ajustent le moment où chaque mot reviendra.</p>
+  ${section('Erreurs du jour', j.errors)}
+  ${section('Nouveaux mots et expressions', j.learned.filter(id => !errs.has(id)))}
+  ${section('Révisés', j.reviewed.filter(id => !errs.has(id)))}
+  ${section('Ajoutés avec la loupe', added.filter(id => !j.learned.includes(id) && !j.reviewed.includes(id)))}`;
 }
 
 function path() {

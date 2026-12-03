@@ -177,6 +177,31 @@ export function answer(state, ex, rating, now = Date.now()) {
   return next;
 }
 
+/**
+ * What happened on a given day, rebuilt from the review log.
+ * learned = items seen for the first time that day; reviewed = older items practised that day.
+ */
+export function dayJournal(state, key) {
+  const firstDay = new Map();
+  const per = new Map();
+  for (const l of state.log) {
+    const k = dayKey(l.t);
+    if (!firstDay.has(l.id)) firstDay.set(l.id, k);
+    if (k !== key) continue;
+    const e = per.get(l.id) || { id: l.id, n: 0, ok: 0, ko: 0 };
+    e.n++; if (l.g >= 3) e.ok++; if (l.g === 1) e.ko++;
+    per.set(l.id, e);
+  }
+  const all = [...per.values()];
+  return {
+    learned: all.filter(e => firstDay.get(e.id) === key).map(e => e.id),
+    reviewed: all.filter(e => firstDay.get(e.id) !== key).map(e => e.id),
+    errors: all.filter(e => e.ko > 0).map(e => e.id),
+    answers: all.reduce((a, e) => a + e.n, 0),
+    ok: all.reduce((a, e) => a + e.ok, 0),
+  };
+}
+
 export function markKnown(state, ids) {
   for (const id of ids) state.known[id] = 1;
 }
