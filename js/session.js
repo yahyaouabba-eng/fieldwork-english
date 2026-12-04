@@ -23,9 +23,9 @@ function overlay(cls = '') {
   return { el, inner: el.querySelector('.session-inner'), close() { stopSpeech(); hideCallout(); el.remove(); document.body.style.overflow = ''; } };
 }
 
-function header(i, n, label) {
+function header(i, n, label, canBack) {
   const pct = n ? Math.round(100 * i / n) : 0;
-  return `<div class="row gap12"><button class="stop" data-act="quit" aria-label="Quitter">✕</button>
+  return `<div class="row gap12"><button class="stop" data-act="quit" aria-label="Quitter">✕</button>${canBack ? '<button class="stop" data-act="prev" aria-label="Carte précédente" style="font-size:26px">‹</button>' : ''}
     <div class="grow prog"><i style="width:${pct}%"></i></div><span class="mono small muted">${label || `${Math.min(i + 1, n)}/${n}`}</span></div>`;
 }
 
@@ -36,7 +36,9 @@ function distractors(items, it, field, n = 3) {
 
 /**
  * ctx: { state, items, byId, save, settings, onTask(kind) }
- * opts: { queue, mode: 'standard'|'night'|'transport'|'errors', title, task }
+ * opts: { queue, mode: 'standard'|'night'|'transport'|'errors', title, task, practice }
+ * practice: free review outside the schedule. Only "forgotten" answers reach FSRS,
+ * so studying again never pushes words further away by accident.
  */
 export function runSession(ctx, opts) {
   const queue = opts.queue.map(e => ({ ...e, fromErrors: opts.mode === 'errors' }));
@@ -46,6 +48,10 @@ export function runSession(ctx, opts) {
   let i = 0, ok = 0, total = 0;
   const requeued = new Set();
   const rate = (night ? 0.8 : 1) * (ctx.state.settings.rate || 1);
+  const practice = !!opts.practice;
+  let pos = 0; // index of the card on screen (can be behind i when looking back)
+  const hdr = (k = i, label) => header(k, queue.length, label, k > 0);
+  ov.inner.addEventListener('click', e => { if (e.target.closest('[data-act=prev]') && pos > 0) { e.stopPropagation(); peek(pos - 1); } });
 
   const finish = (quit) => {
     const sec = Math.round((Date.now() - started) / 1000);
@@ -58,8 +64,9 @@ export function runSession(ctx, opts) {
     if (quit && total === 0) { ov.close(); ctx.onDone && ctx.onDone(); return; }
     ov.inner.innerHTML = `<div class="done-screen">
       ${night ? '<div style="font-size:54px;color:#F0A35E">☾</div>' : '<div style="font-size:54px">🔍</div>'}
-      <h1 class="mt12">${night ? 'Bonne nuit' : quit ? 'Séance interrompue' : 'Séance terminée'}</h1>
+      <h1 class="mt12">${night ? 'Bonne nuit' : quit ? 'Séance interrompue' : practice ? 'Révision libre terminée' : 'Séance terminée'}</h1>
       <p class="mt8">${total} réponses · ${ok} réussies · ${Math.max(1, Math.round(sec / 60))} min</p>
+      ${practice ? '<p class="small mt8">Ton calendrier de révisions n\'a pas bougé, sauf pour les mots oubliés : ils reviendront plus tôt.</p>' : ''}
       ${ticked ? '<p class="mt8" style="color:var(--ok);font-weight:700">Tâche du planning pointée · +1 indice</p>' : ''}
       <p class="small muted mt8">Progression enregistrée sur ton téléphone.</p>
       <button class="btn primary mt20" data-act="close" style="width:100%">Retour</button></div>`;
@@ -68,7 +75,7 @@ export function runSession(ctx, opts) {
   };
 
   const record = (ex, g) => {
-    answer(ctx.state, ex, g);
+    if (!practice || g === 1) answer(ctx.state, ex, g);
     total++; if (g >= 3) ok++;
     if (g === 1 && !requeued.has(ex.id + ex.dir)) { requeued.add(ex.id + ex.dir); queue.splice(Math.min(queue.length, i + 4), 0, { ...ex, kind: ex.kind === 'learn' ? 'flash' : ex.kind }); }
     ctx.save();
@@ -79,12 +86,35 @@ export function runSession(ctx, opts) {
   function show() {
     stopSpeech(); hideCallout();
     if (i >= queue.length) return finish(false);
+    pos = i;
     const ex = queue[i];
     const it = ctx.byId.get(ex.id);
     if (!it) return next();
     const render = { learn, flash, listen, build, mcq, calm }[ex.kind] || flash;
     render(ex, it);
     ov.inner.querySelector('[data-act=quit]').onclick = () => finish(true);
+  }
+
+  /** Read-only look at an earlier card: nothing is graded again. */
+  function peek(k) {
+    stopSpeech(); hideCallout();
+    pos = k;
+    const ex = queue[k], it = ctx.byId.get(ex.id);
+    if (!it) return show();
+    const later = queue.slice(i + 1).some(e => e.id === it.id);
+    ov.inner.innerHTML = hdr(k, `retour ${k + 1}/${queue.length}`) + `<div class="eyebrow mt16">Carte précédente · relis-la tranquillement</div>` + tags(it) + cardFace(it, true, 'r') +
+      `<div style="margin-top:auto;padding-top:16px">
+        <button class="btn ghost" data-act="again" style="width:100%" ${later ? 'disabled' : ''}>${later ? '✓ Elle reviendra dans cette séance' : '↺ La revoir avant la fin de la séance'}</button>
+        <button class="btn primary mt8" data-act="resume" style="width:100%">Reprendre là où j'en étais ›</button></div>`;
+    bindSay(it);
+    speak(it.en, { rate });
+    ov.inner.querySelector('[data-act=quit]').onclick = () => finish(true);
+    ov.inner.querySelector('[data-act=resume]').onclick = () => show();
+    const again = ov.inner.querySelector('[data-act=again]');
+    again.onclick = () => {
+      queue.splice(Math.min(queue.length, i + 3), 0, { kind: 'flash', id: it.id, dir: 'r', fromErrors: ex.fromErrors });
+      again.disabled = true; again.textContent = '✓ Elle reviendra dans cette séance';
+    };
   }
 
   function noteBox(it) {
@@ -116,7 +146,7 @@ export function runSession(ctx, opts) {
   }
 
   function learn(ex, it) {
-    ov.inner.innerHTML = header(i, queue.length) + `<div class="eyebrow mt16" style="color:var(--ok)">Nouveau · à découvrir</div>` + tags(it) + cardFace(it, true, 'r') +
+    ov.inner.innerHTML = hdr() + `<div class="eyebrow mt16" style="color:var(--ok)">Nouveau · à découvrir</div>` + tags(it) + cardFace(it, true, 'r') +
       `<p class="small muted mt12" style="text-align:center">🔍 Appui long sur un mot anglais pour l'examiner</p>
        <div style="margin-top:auto;padding-top:16px"><button class="btn primary" data-act="ok" style="width:100%">Compris, je le note</button></div>`;
     bindSay(it);
@@ -127,9 +157,9 @@ export function runSession(ctx, opts) {
   function flash(ex, it) {
     const dir = ex.dir;
     const card = ctx.state.cards[ex.id + ':' + dir] || newCard();
-    const labels = previewLabels(card, Date.now(), ctx.state.settings.retention);
+    const labels = practice ? ['revient vite', '', '', ''] : previewLabels(card, Date.now(), ctx.state.settings.retention);
     const draw = (reveal) => {
-      ov.inner.innerHTML = header(i, queue.length) + tags(it) + cardFace(it, reveal, dir) +
+      ov.inner.innerHTML = hdr() + tags(it) + cardFace(it, reveal, dir) +
         (reveal
           ? `<div class="grades">${['Oublié', 'Difficile', 'Bon', 'Facile'].map((l, k) => `<button class="g${k + 1}" data-g="${k + 1}">${l}<small>${labels[k]}</small></button>`).join('')}</div>`
           : `<p class="small muted mt16" style="text-align:center">${dir === 'p' ? 'Dis-le à voix haute, puis retourne la carte.' : 'Retrouve le sens avant de retourner la carte.'}</p>
@@ -144,7 +174,7 @@ export function runSession(ctx, opts) {
   }
 
   function choice(ex, it, { title, prompt, options, correct, big, onShow }) {
-    ov.inner.innerHTML = header(i, queue.length) + `<div class="eyebrow mt16">${title}</div>${prompt}
+    ov.inner.innerHTML = hdr() + `<div class="eyebrow mt16">${title}</div>${prompt}
       <div class="${big ? 'optgrid' : ''}" style="${big ? '' : 'margin-top:14px'}">${options.map((o, k) => `<button class="opt ${big ? 'big' : ''}" data-k="${k}">${esc(o)}</button>`).join('')}</div>
       <div data-fb></div>`;
     onShow && onShow();
@@ -201,7 +231,7 @@ export function runSession(ctx, opts) {
     const tiles = shuffle(words.map((w, k) => ({ w, k })));
     const picked = [];
     const draw = (result) => {
-      ov.inner.innerHTML = header(i, queue.length) + `<div class="eyebrow mt16">Construis la phrase</div>
+      ov.inner.innerHTML = hdr() + `<div class="eyebrow mt16">Construis la phrase</div>
         <div style="font-size:19px;font-weight:700;line-height:1.35;margin-top:6px">« ${esc(it.exFr || it.fr)} »</div>
         <div class="answer-zone tiles">${picked.map(p => `<button class="tile" data-un="${p.k}">${esc(p.w)}</button>`).join('')}</div>
         <div class="tiles mt16">${tiles.map(t => `<button class="tile ${picked.some(p => p.k === t.k) ? 'used' : ''}" data-k="${t.k}">${esc(t.w)}</button>`).join('')}</div>

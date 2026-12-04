@@ -1,5 +1,6 @@
 // Fieldwork: app shell, tabs and screens.
 import { load, save as persist, requestPersistence, exportBlob, parseImport, reset } from './store.js';
+import { retrievability } from './fsrs.js';
 import { buildSession, canBuild, counts, itemStatus, dueKeys, dayKey, weeklyProduced, streakDays, estimateLevel, rankFor, RANKS, markKnown, newRemainingToday, dayJournal, DAY } from './engine.js';
 import { ensurePlan, completeTask, toggleTask, planProgress, weekStrip } from './planning.js';
 import { runSession, runHandsFree, runShadow, popClue, alertToast } from './session.js';
@@ -105,6 +106,8 @@ const ACTIONS = {
   day: el => { tab = 'plan'; sub = 'day:' + el.dataset.v; render(); window.scrollTo(0, 0); },
   wk: el => { weekOff = Math.min(0, weekOff + +el.dataset.v); render(); },
   replay: el => replayDay(el.dataset.v),
+  free: el => freeReview(el.dataset.v),
+  freelist: () => { const ids = libraryList().filter(it => isSeen(it.id)).map(it => it.id); freeReview(ids); },
   relisten: el => { const ids = dayItems(el.dataset.v); runHandsFree(ctx(), ids.map(id => byId.get(id)), null); },
 };
 
@@ -125,7 +128,15 @@ function bind() {
 
 function startSession(mode, mins, track, task) {
   const q = buildSession(state, items, { minutes: mins, mode, track });
-  if (!q.length) return alertToast(mode === 'night' ? 'Rien à revoir ce soir : tu n\'as rien étudié ces 3 derniers jours.' : 'Rien à réviser maintenant. Reviens plus tard !');
+  if (!q.length) {
+    if (mode === 'night') return alertToast('Rien à revoir ce soir : tu n\'as rien étudié ces 3 derniers jours.');
+    // never a dead end: fall back to a free review of words already seen
+    if (seenIds().length) {
+      alertToast(mode === 'new-only' ? 'Nouveaux mots du jour déjà faits : révision libre de tes mots à la place.' : 'Rien n\'est dû maintenant : révision libre de tes derniers mots.');
+      return freeReview('recent');
+    }
+    return alertToast('Rien à réviser pour l\'instant : lance d\'abord une séance pour découvrir des mots.');
+  }
   if (task === undefined) {
     if (track === 'pro' || track === 'fraud') task = 'pro';
     else if (track === 'gen') task = 'new';
@@ -190,6 +201,7 @@ function today() {
   const hour = new Date().getHours();
   const suggested = hour >= 21 || hour < 5 ? 'night' : null;
   const c = chunkOfDay();
+  const seen = seenIds().length;
   return `
   <div class="row between"><div><div class="eyebrow">${esc(dateLabel())}</div><h1 class="mt4">${greet()},<br>OBA</h1></div>
     <button class="avatar" data-a="settings" aria-label="Profil">OB</button></div>
@@ -203,6 +215,8 @@ function today() {
     <div class="durs">${[3, 5, 10, 15, 20, 30].map(v => `<button class="${v === minutes ? 'on' : ''}" data-a="dur" data-v="${v}">${v}</button>`).join('')}</div>
     <button class="btn" data-a="start" style="width:100%">${loupeSvg(22)} Ouvrir l'enquête · ${minutes} min</button>
   </div>
+  ${seen ? `<div class="card mt12"><div class="row between"><div><div style="font-weight:800;font-size:16px">↺ Revoir mes mots</div><div class="small muted mt4">Quand tu veux, autant de fois que tu veux · ${seen} mots déjà vus</div></div></div>
+    <div class="row gap6 mt12 wrap"><button class="chip on" data-a="free" data-v="recent">Derniers vus</button><button class="chip" data-a="free" data-v="weak">Les plus fragiles</button><button class="chip" data-a="free" data-v="random">Au hasard</button></div></div>` : ''}
   <h3>Moments de vie</h3>
   <div class="moments">
     <button class="moment" data-a="moment" data-v="wake"><span style="font-size:20px">☀</span>Réveil</button>
@@ -261,16 +275,49 @@ function dayItems(key) {
   return [...new Set([...j.learned, ...j.reviewed, ...(p.added || []), chunk && chunk.id])].filter(id => id && byId.has(id));
 }
 
-function replayDay(key) {
+const isSeen = id => !!(state.cards[id + ':r'] || state.cards[id + ':p']);
+const lastSeen = id => Math.max((state.cards[id + ':r'] || {}).last || 0, (state.cards[id + ':p'] || {}).last || 0);
+
+/** Items already met, most recent first (words added with the loupe count too). */
+function seenIds() {
+  return items.filter(it => isSeen(it.id)).sort((a, b) => lastSeen(b.id) - lastSeen(a.id)).map(it => it.id);
+}
+
+/** Practice queue: recall every item, then the reverse direction when it is unlocked. Unknown items are shown first. */
+function practiceQueue(ids) {
   const q = [];
-  dayItems(key).slice(0, 30).forEach((id, i) => {
+  ids.slice(0, 30).forEach((id, i) => {
     const it = byId.get(id);
-    if (!state.cards[id + ':r'] && !state.known[id]) { q.push({ kind: 'learn', id, dir: 'r' }); q.push({ kind: 'flash', id, dir: 'r', again: true }); return; }
-    q.push({ kind: it.ex && i % 3 === 1 ? 'listen' : 'flash', id, dir: 'r' });
+    if (!it) return;
+    if (!isSeen(id) && !state.known[id]) { q.push({ kind: 'learn', id, dir: 'r' }); q.push({ kind: 'flash', id, dir: 'r', again: true }); return; }
+    q.push({ kind: it.ex && it.ex !== it.en && i % 3 === 1 ? 'listen' : 'flash', id, dir: 'r' });
     if (state.cards[id + ':p']) q.push({ kind: canBuild(it) && i % 2 === 0 ? 'build' : 'flash', id, dir: 'p' });
   });
+  return q;
+}
+
+/** Free review, any time, outside the spaced-repetition schedule. which: 'recent' | 'weak' | 'random' | array of ids. */
+function freeReview(which) {
+  let ids;
+  if (Array.isArray(which)) ids = which;
+  else {
+    const seen = seenIds();
+    const now = Date.now();
+    const r = id => { const c = state.cards[id + ':r']; return c && c.last ? retrievability((now - c.last) / DAY, c.s) : 0; };
+    ids = which === 'weak' ? [...seen].sort((a, b) => (state.errors[b] ? 1 : 0) - (state.errors[a] ? 1 : 0) || r(a) - r(b))
+      : which === 'random' ? [...seen].sort(() => Math.random() - .5)
+      : seen;
+    ids = ids.slice(0, 15);
+  }
+  const q = practiceQueue(ids);
+  if (!q.length) return alertToast('Tu n\'as encore vu aucun mot : lance d\'abord une séance.');
+  runSession(ctx(), { queue: q, mode: 'standard', task: null, practice: true });
+}
+
+function replayDay(key) {
+  const q = practiceQueue(dayItems(key));
   if (!q.length) return alertToast('Rien à refaire pour ce jour-là.');
-  runSession(ctx(), { queue: q, mode: 'standard', task: null });
+  runSession(ctx(), { queue: q, mode: 'standard', task: null, practice: true });
 }
 
 function dayView(key) {
@@ -294,7 +341,7 @@ function dayView(key) {
     <div style="font-size:18px;font-weight:650;margin-top:6px">“${lw(chunk.en)}”</div><div class="small muted mt4">${esc(chunk.fr)}</div>${chunk.note ? `<div class="small mt4" style="color:var(--ink2)">${esc(chunk.note)}</div>` : ''}</div>` : ''}
   ${empty ? `<div class="notice mt12"><span style="font-size:20px">🗂</span>${isToday ? 'Rien d\'étudié encore aujourd\'hui.' : 'Aucune séance enregistrée ce jour-là.'} Tu peux quand même réviser l'expression du jour.</div>` : ''}
   <div class="row gap8 mt16"><button class="btn accent grow" data-a="replay" data-v="${key}">▶ Refaire la séance</button><button class="btn ghost" data-a="relisten" data-v="${key}">🎧 Réécouter</button></div>
-  <p class="small muted mt8">Refaire la séance compte comme des révisions : tes réponses ajustent le moment où chaque mot reviendra.</p>
+  <p class="small muted mt8">Révision libre : refais-la autant de fois que tu veux, ton calendrier ne bouge pas (sauf les mots oubliés, qui reviendront plus tôt).</p>
   ${section('Erreurs du jour', j.errors)}
   ${section('Nouveaux mots et expressions', j.learned.filter(id => !errs.has(id)))}
   ${section('Révisés', j.reviewed.filter(id => !errs.has(id)))}
@@ -426,14 +473,21 @@ function errorsView() {
       ${it.note ? `<div class="small mt8" style="background:var(--chip);border-radius:10px;padding:8px 10px;line-height:1.4">${esc(it.note)}</div>` : ''}</div>`).join('')}`;
 }
 
-function library() {
+function libraryList() {
   const q = libQuery.trim().toLowerCase();
-  const f = { all: () => true, word: it => it.type === 'word', chunk: it => it.type === 'chunk', pro: it => it.track === 'pro', fraud: it => it.track === 'fraud', fa: it => /faux ami/i.test(it.note || '') }[libFilter];
+  const f = { seen: it => isSeen(it.id), all: () => true, word: it => it.type === 'word', chunk: it => it.type === 'chunk', pro: it => it.track === 'pro', fraud: it => it.track === 'fraud', fa: it => /faux ami/i.test(it.note || '') }[libFilter];
   const list = items.filter(f).filter(it => !q || it.en.toLowerCase().includes(q) || it.fr.toLowerCase().includes(q));
+  return libFilter === 'seen' ? list.sort((x, y) => lastSeen(y.id) - lastSeen(x.id)) : list;
+}
+
+function library() {
+  const list = libraryList();
+  const seenN = list.filter(it => isSeen(it.id)).length;
   const bars2 = it => { const r = state.cards[it.id + ':r'], p = state.cards[it.id + ':p']; const rv = state.known[it.id] ? 100 : r ? Math.min(100, r.s * 5) : 0; const pv = p ? Math.min(100, p.s * 5) : 0; return `<div class="row gap8 mt8"><span class="small muted" style="width:12px">R</span><div class="grow">${bar(rv)}</div><span class="small muted" style="width:12px">P</span><div class="grow">${bar(pv, 'acc')}</div></div>`; };
   return `<button class="stop" data-a="back">‹ Progrès</button><div class="eyebrow mt8">Progrès · Bibliothèque</div><h1 class="mt4">Le fichier</h1>
     <div class="search mt12">${loupeSvg(20)}<input id="libSearch" placeholder="Chercher en anglais ou en français" value="${esc(libQuery)}" autocomplete="off"><span class="small muted">${list.length}</span></div>
-    <div class="row gap6 mt8 wrap">${[['all', 'Tout'], ['word', 'Mots'], ['chunk', 'Expressions'], ['pro', 'Pro'], ['fraud', 'Fraude'], ['fa', 'Faux amis']].map(([k, l]) => `<button class="chip ${libFilter === k ? 'on' : ''}" data-a="lib" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="row gap6 mt8 wrap">${[['all', 'Tout'], ['seen', 'Déjà vus'], ['word', 'Mots'], ['chunk', 'Expressions'], ['pro', 'Pro'], ['fraud', 'Fraude'], ['fa', 'Faux amis']].map(([k, l]) => `<button class="chip ${libFilter === k ? 'on' : ''}" data-a="lib" data-v="${k}">${l}</button>`).join('')}</div>
+    ${seenN ? `<button class="btn accent mt12" data-a="freelist" style="width:100%">↺ Revoir ces mots · ${Math.min(seenN, 30)} déjà vus</button>` : ''}
     ${list.slice(0, 80).map(it => `<div class="card mt8 tight"><div class="row between gap8"><div><span style="font-weight:700;font-size:16px">${esc(it.en)}</span> <span class="small muted">${esc(it.pos || '')}</span></div><button data-a="say" data-v="${esc(it.en)}">🔊</button></div>
       <div class="small" style="color:var(--ink2)">${esc(it.fr)}${it.ipa ? ` · <span class="mono">/${esc(it.ipa)}/</span>` : ''}</div>${bars2(it)}</div>`).join('')}
     ${list.length > 80 ? `<p class="small muted mt12">${list.length - 80} autres résultats : affine ta recherche.</p>` : ''}
