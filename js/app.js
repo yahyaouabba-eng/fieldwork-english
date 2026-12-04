@@ -11,6 +11,8 @@ import { englishVoices, setPreferred, speak } from './speech.js';
 const $app = document.getElementById('app');
 let state = load();
 let items = [], byId = new Map(), missions = [];
+const APP_VERSION = '1.3';
+let pendingReload = false;
 let tab = 'today', sub = null, minutes = 10, libQuery = '', libFilter = 'all', weekOff = 0;
 
 const ICON = {
@@ -73,6 +75,7 @@ function plan() {
 }
 
 function render() {
+  if (pendingReload && !document.querySelector('.session')) return location.reload();
   const p = plan();
   save();
   const open = p.tasks.filter(t => !t.done).length;
@@ -107,6 +110,7 @@ const ACTIONS = {
   wk: el => { weekOff = Math.min(0, weekOff + +el.dataset.v); render(); },
   replay: el => replayDay(el.dataset.v),
   free: el => freeReview(el.dataset.v),
+  update: () => forceUpdate(),
   freelist: () => { const ids = libraryList().filter(it => isSeen(it.id)).map(it => it.id); freeReview(ids); },
   relisten: el => { const ids = dayItems(el.dataset.v); runHandsFree(ctx(), ids.map(id => byId.get(id)), null); },
 };
@@ -234,7 +238,8 @@ function today() {
     <span class="pin" style="left:52px;top:48px"></span><span class="pin" style="left:176px;top:72px"></span><span class="pin" style="left:288px;top:46px"></span>
   </button>` : ''}
   <div class="card mt12"><div class="row between"><div class="small muted" style="font-weight:700">EXPRESSION DU JOUR</div><button data-a="say" data-v="${esc(c.en)}">🔊</button></div>
-    <div style="font-size:18px;font-weight:650;margin-top:6px">“${lw(c.en)}”</div><div class="small muted mt4">${esc(c.fr)}</div></div>`;
+    <div style="font-size:18px;font-weight:650;margin-top:6px">“${lw(c.en)}”</div><div class="small muted mt4">${esc(c.fr)}</div></div>
+  <p class="small muted mt16" style="text-align:center">Fieldwork · version ${APP_VERSION}</p>`;
 }
 
 function planning() {
@@ -473,6 +478,16 @@ function errorsView() {
       ${it.note ? `<div class="small mt8" style="background:var(--chip);border-radius:10px;padding:8px 10px;line-height:1.4">${esc(it.note)}</div>` : ''}</div>`).join('')}`;
 }
 
+/** Drop the offline copy and download the latest version. Progress (localStorage) is untouched. */
+async function forceUpdate() {
+  alertToast('Mise à jour en cours…');
+  try {
+    if ('serviceWorker' in navigator) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
+  } catch (e) { /* reload anyway */ }
+  location.replace(location.pathname + '?v=' + Date.now() + '#today');
+}
+
 function libraryList() {
   const q = libQuery.trim().toLowerCase();
   const f = { seen: it => isSeen(it.id), all: () => true, word: it => it.type === 'word', chunk: it => it.type === 'chunk', pro: it => it.track === 'pro', fraud: it => it.track === 'fraud', fa: it => /faux ami/i.test(it.note || '') }[libFilter];
@@ -516,10 +531,11 @@ function settings() {
       <div class="setting"><span>Dernier export</span><span class="muted small">${last}</span></div>
       <div class="setting"><span>Exporter ma progression</span><button class="chip on" data-a="export">Exporter</button></div>
       <div class="setting"><span>Restaurer une sauvegarde</span><button class="chip" data-a="import">Importer</button></div>
+      <div class="setting"><span>Version de l'app · ${APP_VERSION}</span><button class="chip" data-a="update">Mettre à jour</button></div>
       <div class="setting"><span style="color:var(--acc)">Tout effacer</span><button class="chip" data-a="reset">Effacer</button></div></div>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
     <h3>SOURCES ET LICENCES</h3><p class="small">Sélection du vocabulaire et exemples rédigés pour Fieldwork (statut « brouillon », à relire). Fréquences : <b>wordfreq</b> (R. Speer, données CC BY-SA 4.0, incluant SUBTLEX). Domaines fraude inspirés du plan de l'examen CFE 2026 de l'ACFE ; aucun contenu officiel reproduit. Algorithme de répétition : FSRS (open source).</p>
-    <p class="small muted mt12">Fieldwork V1 · ${items.length} éléments · ${missions.length} missions</p>`;
+    <p class="small muted mt12">Fieldwork ${APP_VERSION} · ${items.length} éléments · ${missions.length} missions</p>`;
 }
 
 async function doExport() {
@@ -594,6 +610,17 @@ function placement() {
 }
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    reg.update().catch(() => {});
+    // iOS keeps home-screen apps alive in the background: check for a new version each time the app comes back
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+  }).catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || pendingReload) return;
+    pendingReload = true;
+    // never cut a lesson short: reload once the session overlay is closed
+    if (!document.querySelector('.session')) location.reload();
+  });
 }
 boot();
