@@ -31,6 +31,15 @@ export function defaultState(now = Date.now()) {
 
 const cardKey = (id, dir) => `${id}:${dir}`;
 
+/** Irregular verbs: "go, went, gone" read aloud; "/" alternatives read as "or". */
+export const isVerb = it => !!it && it.type === 'verb';
+export const sayText = it => isVerb(it) ? [it.en, it.past, it.pp].map(f => f.replace(/\s*\/\s*/g, ' or ')).join(', ') : it.en;
+
+/** Next irregular verbs never seen, most frequent first. */
+export function pickVerbs(state, items, n) {
+  return items.filter(it => isVerb(it) && itemStatus(state, it.id) === 'new').sort((a, b) => (b.zipf || 0) - (a.zipf || 0)).slice(0, Math.max(0, n));
+}
+
 export function getCard(state, id, dir) {
   return state.cards[cardKey(id, dir)];
 }
@@ -76,7 +85,8 @@ export function newRemainingToday(state, now = Date.now()) {
 /** Pick never-seen items, interleaving general and professional tracks by proShare. */
 export function pickNew(state, items, n, opts = {}) {
   if (n <= 0) return [];
-  const fresh = items.filter(it => itemStatus(state, it.id) === 'new' && (!opts.track || it.track === opts.track));
+  // irregular verbs have their own daily task: keep them out of the general new-word flow
+  const fresh = items.filter(it => !isVerb(it) && itemStatus(state, it.id) === 'new' && (!opts.track || it.track === opts.track));
   const gen = fresh.filter(it => it.track === 'gen').sort((a, b) => (b.zipf || 0) - (a.zipf || 0));
   const pro = fresh.filter(it => it.track !== 'gen');
   const out = [];
@@ -152,7 +162,7 @@ export function answer(state, ex, rating, now = Date.now()) {
   const isNew = !state.cards[ex.id + ':r'] && !state.cards[ex.id + ':p'];
   const next = review(prev, rating, now, state.settings.retention);
   state.cards[key] = next;
-  if (isNew) {
+  if (isNew && !ex.id.startsWith('v-')) {
     const day = dayKey(now);
     if (state.newToday.day !== day) state.newToday = { day, n: 0 };
     state.newToday.n++;

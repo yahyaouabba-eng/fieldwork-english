@@ -1,5 +1,5 @@
 // Session runner: full-screen overlay that plays a queue of exercises.
-import { answer, dayKey } from './engine.js';
+import { answer, dayKey, isVerb, sayText } from './engine.js';
 import { previewLabels, newCard } from './fsrs.js';
 import { speak, stop as stopSpeech, wait, speakFr } from './speech.js';
 import { lw, esc, hideCallout } from './loupe.js';
@@ -107,7 +107,7 @@ export function runSession(ctx, opts) {
         <button class="btn ghost" data-act="again" style="width:100%" ${later ? 'disabled' : ''}>${later ? '✓ Elle reviendra dans cette séance' : '↺ La revoir avant la fin de la séance'}</button>
         <button class="btn primary mt8" data-act="resume" style="width:100%">Reprendre là où j'en étais ›</button></div>`;
     bindSay(it);
-    speak(it.en, { rate });
+    speak(sayText(it), { rate });
     ov.inner.querySelector('[data-act=quit]').onclick = () => finish(true);
     ov.inner.querySelector('[data-act=resume]').onclick = () => show();
     const again = ov.inner.querySelector('[data-act=again]');
@@ -128,7 +128,20 @@ export function runSession(ctx, opts) {
     return `<div class="row gap8 wrap mt16"><span class="chip">${t}</span>${it.domain && it.track !== 'gen' ? `<span class="chip">${esc(it.domain)}</span>` : ''}${it.zipf ? `<span class="chip">Zipf ${it.zipf}</span>` : ''}${it.level ? `<span class="chip">${it.level}</span>` : ''}</div>`;
   }
 
+  function verbFace(it, reveal, dir) {
+    const cell = (label, v, hid) => `<div class="vf"><div class="small muted">${label}</div><div class="vv">${hid ? '?' : esc(v)}</div></div>`;
+    const front = dir === 'p'
+      ? `<div class="row between"><div class="eyebrow">Verbe irrégulier · donne les 3 formes</div></div><div class="word mt8" style="font-size:28px">${esc(it.fr)}</div>`
+      : `<div class="row between"><div class="eyebrow">Verbe irrégulier</div><button class="speak" data-act="say" aria-label="Écouter">🔊</button></div>
+         <div class="word mt8">${esc(it.en)}</div><div class="small muted mt4">Prétérit ? Participe passé ?</div>`;
+    const forms = `<div class="vforms mt12">${cell('Base', it.en, dir === 'p' && !reveal)}${cell('Prétérit', it.past, !reveal)}${cell('Participe', it.pp, !reveal)}</div>`;
+    const extra = reveal ? `<div class="sep"></div><div class="row between"><div class="tr">${esc(it.fr)}</div>${dir === 'p' ? '<button class="speak" data-act="say">🔊</button>' : ''}</div>${noteBox(it)}
+      ${it.ex ? `<div class="ex">“${lw(it.ex)}”</div>${it.exFr ? `<div class="exfr">${esc(it.exFr)}</div>` : ''}` : ''}` : '';
+    return `<div class="card flash">${front}${forms}${extra}</div>`;
+  }
+
   function cardFace(it, reveal, dir) {
+    if (isVerb(it)) return verbFace(it, reveal, dir);
     const front = dir === 'p'
       ? `<div class="eyebrow">Comment dit-on…</div><div class="word mt8" style="font-size:28px">${esc(it.fr)}</div>`
       : `<div class="row between"><div class="eyebrow">${esc(it.pos || '')}</div><button class="speak" data-act="say" aria-label="Écouter">🔊</button></div>
@@ -142,7 +155,7 @@ export function runSession(ctx, opts) {
   }
 
   function bindSay(it, text) {
-    ov.inner.querySelectorAll('[data-act=say]').forEach(b => b.onclick = () => speak(text || it.en, { rate }));
+    ov.inner.querySelectorAll('[data-act=say]').forEach(b => b.onclick = () => speak(text || sayText(it), { rate }));
   }
 
   function learn(ex, it) {
@@ -150,7 +163,7 @@ export function runSession(ctx, opts) {
       `<p class="small muted mt12" style="text-align:center">🔍 Appui long sur un mot anglais pour l'examiner</p>
        <div style="margin-top:auto;padding-top:16px"><button class="btn primary" data-act="ok" style="width:100%">Compris, je le note</button></div>`;
     bindSay(it);
-    speak(it.en, { rate });
+    speak(sayText(it), { rate });
     ov.inner.querySelector('[data-act=ok]').onclick = () => { record(ex, 3); next(); };
   }
 
@@ -162,15 +175,15 @@ export function runSession(ctx, opts) {
       ov.inner.innerHTML = hdr() + tags(it) + cardFace(it, reveal, dir) +
         (reveal
           ? `<div class="grades">${['Oublié', 'Difficile', 'Bon', 'Facile'].map((l, k) => `<button class="g${k + 1}" data-g="${k + 1}">${l}<small>${labels[k]}</small></button>`).join('')}</div>`
-          : `<p class="small muted mt16" style="text-align:center">${dir === 'p' ? 'Dis-le à voix haute, puis retourne la carte.' : 'Retrouve le sens avant de retourner la carte.'}</p>
+          : `<p class="small muted mt16" style="text-align:center">${isVerb(it) ? 'Dis les 3 formes à voix haute, puis retourne la carte.' : dir === 'p' ? 'Dis-le à voix haute, puis retourne la carte.' : 'Retrouve le sens avant de retourner la carte.'}</p>
              <div style="margin-top:auto;padding-top:16px"><button class="btn primary" data-act="flip" style="width:100%">Voir la réponse</button></div>`);
-      bindSay(it);
-      if (!reveal) ov.inner.querySelector('[data-act=flip]').onclick = () => { draw(true); if (dir === 'p') speak(it.en, { rate }); };
+      bindSay(it, isVerb(it) && !reveal ? it.en : undefined);
+      if (!reveal) ov.inner.querySelector('[data-act=flip]').onclick = () => { draw(true); if (dir === 'p' || isVerb(it)) speak(sayText(it), { rate }); };
       else ov.inner.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { record(ex, +b.dataset.g); next(); });
       ov.inner.querySelector('[data-act=quit]').onclick = () => finish(true);
     };
     draw(false);
-    if (dir === 'r') speak(it.en, { rate });
+    if (dir === 'r') speak(isVerb(it) ? it.en : sayText(it), { rate });
   }
 
   function choice(ex, it, { title, prompt, options, correct, big, onShow }) {
@@ -188,7 +201,7 @@ export function runSession(ctx, opts) {
       fb.innerHTML = `<div class="feedback ${good ? 'ok' : 'ko'}"><b>${good ? 'Bien vu !' : 'Pas tout à fait.'}</b> ${esc(it.en)} = ${esc(it.fr)}${it.ex && it.ex !== it.en ? `<br><span style="opacity:.85">“${esc(it.ex)}”</span>` : ''}</div>
         <button class="btn ${good ? 'okb' : 'primary'} mt12" data-act="next" style="width:100%">Continuer</button>`;
       fb.querySelector('[data-act=next]').onclick = next;
-      if (good) speak(it.en, { rate });
+      if (good) speak(sayText(it), { rate });
     });
   }
 
@@ -221,7 +234,7 @@ export function runSession(ctx, opts) {
       title: prod ? 'Comment dit-on' : 'Que signifie', options, correct, big: true,
       prompt: `<div style="text-align:center;margin:26px 0 22px"><div style="font-size:${prod ? 26 : 40}px;font-weight:800;line-height:1.15">${esc(prod ? it.fr : it.en)}</div>
         ${prod ? '' : '<button class="speak mt12" data-act="say" style="margin:12px auto 0">🔊</button>'}</div>`,
-      onShow: () => { bindSay(it); if (!prod) speak(it.en, { rate }); },
+      onShow: () => { bindSay(it); if (!prod) speak(sayText(it), { rate }); },
     });
   }
 

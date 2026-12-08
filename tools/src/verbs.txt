@@ -1,0 +1,183 @@
+# Irregular verbs. Format: base|past simple|past participle|fr|example|example FR|note (optional)
+# British English reference: where UK and US differ, the UK form comes first. Status: draft, to be reviewed.
+be|was / were|been|être|I was in Dubai last year and I have been there twice.|J'étais à Dubaï l'an dernier et j'y suis allé deux fois.|was avec I/he/she/it, were avec you/we/they.
+have|had|had|avoir|We had a meeting with the auditors yesterday.|Nous avons eu une réunion avec les auditeurs hier.
+do|did|done|faire|Have you done the bank reconciliation?|As-tu fait le rapprochement bancaire ?
+say|said|said|dire|She said the invoice was already paid.|Elle a dit que la facture était déjà payée.|Prononciation : said = /sed/, pas « séd ».
+go|went|gone|aller|He went to the bank and hasn't come back.|Il est allé à la banque et n'est pas revenu.|been = être allé et revenu ; gone = parti, pas encore revenu.
+get|got|got|obtenir, recevoir, devenir|I got your email this morning.|J'ai reçu ton e-mail ce matin.|UK : got ; US : gotten.
+make|made|made|faire, fabriquer|The company made a loss last year.|L'entreprise a fait une perte l'an dernier.|make a mistake, make a decision, make money.
+know|knew|known|savoir, connaître|I knew the supplier was not real.|Je savais que le fournisseur n'était pas réel.
+think|thought|thought|penser|I thought the figures were correct.|Je pensais que les chiffres étaient corrects.
+take|took|taken|prendre|The audit took three weeks.|L'audit a pris trois semaines.
+see|saw|seen|voir|Have you seen the new report?|As-tu vu le nouveau rapport ?
+come|came|come|venir|The manager came to the office early.|Le responsable est venu tôt au bureau.
+give|gave|given|donner|She gave me the documents.|Elle m'a donné les documents.
+find|found|found|trouver|We found three duplicate payments.|Nous avons trouvé trois paiements en double.|Ne pas confondre avec found / founded (fonder).
+tell|told|told|dire, raconter|He told me the truth.|Il m'a dit la vérité.|tell + personne ; say + chose.
+become|became|become|devenir|She became a fraud examiner in 2024.|Elle est devenue examinatrice en fraude en 2024.
+leave|left|left|partir, laisser, quitter|He left the company last month.|Il a quitté l'entreprise le mois dernier.
+feel|felt|felt|sentir, ressentir|I felt something was wrong.|J'ai senti que quelque chose n'allait pas.
+put|put|put|mettre, poser|I put the files on your desk.|J'ai mis les dossiers sur ton bureau.|Les trois formes sont identiques.
+bring|brought|brought|apporter|She brought the bank statements.|Elle a apporté les relevés bancaires.
+begin|began|begun|commencer|The investigation began in March.|L'enquête a commencé en mars.
+keep|kept|kept|garder|They kept two sets of accounts.|Ils tenaient deux comptabilités.
+hold|held|held|tenir|We held a meeting with the board.|Nous avons tenu une réunion avec le conseil.
+write|wrote|written|écrire|I have written the final report.|J'ai rédigé le rapport final.
+stand|stood|stood|être debout, se tenir|He stood near the door.|Il se tenait près de la porte.
+hear|heard|heard|entendre|I heard about the problem yesterday.|J'ai entendu parler du problème hier.|heard se prononce /hɜːd/.
+let|let|let|laisser, permettre|They let me see the contracts.|Ils m'ont laissé voir les contrats.
+mean|meant|meant|signifier, vouloir dire|I meant the other invoice.|Je voulais dire l'autre facture.
+set|set|set|fixer, régler, placer|We set a deadline for Friday.|Nous avons fixé une échéance à vendredi.
+meet|met|met|rencontrer|I met the CFO last week.|J'ai rencontré le directeur financier la semaine dernière.
+run|ran|run|courir, diriger|She has run the finance team for five years.|Elle dirige l'équipe finance depuis cinq ans.
+pay|paid|paid|payer|The client paid the invoice late.|Le client a payé la facture en retard.|paid, pas « payed ».
+sit|sat|sat|s'asseoir|We sat in the meeting room.|Nous nous sommes assis dans la salle de réunion.
+speak|spoke|spoken|parler|Have you spoken to the supplier?|As-tu parlé au fournisseur ?
+lie|lay|lain|être allongé, se trouver|The documents lay on the table all day.|Les documents sont restés sur la table toute la journée.|Piège : lie (mentir) est régulier : lied, lied.
+lay|laid|laid|poser, étendre|She laid the evidence on the table.|Elle a posé les preuves sur la table.
+lead|led|led|mener, diriger|He led the investigation.|Il a mené l'enquête.
+read|read|read|lire|I read the contract last night.|J'ai lu le contrat hier soir.|Même orthographe, mais le passé se prononce /red/.
+grow|grew|grown|grandir, croître|Sales grew by ten per cent.|Les ventes ont augmenté de dix pour cent.
+lose|lost|lost|perdre|The company lost a major client.|L'entreprise a perdu un client important.
+fall|fell|fallen|tomber, baisser|Profits fell sharply this year.|Les bénéfices ont fortement baissé cette année.
+send|sent|sent|envoyer|I sent the report this morning.|J'ai envoyé le rapport ce matin.
+build|built|built|construire|They built a new warehouse.|Ils ont construit un nouvel entrepôt.
+understand|understood|understood|comprendre|I understood the problem.|J'ai compris le problème.
+draw|drew|drawn|dessiner, tirer|She drew a diagram of the payment flow.|Elle a dessiné un schéma du flux de paiement.|draw up a report = rédiger un rapport.
+break|broke|broken|casser, enfreindre|He broke the company rules.|Il a enfreint les règles de l'entreprise.
+spend|spent|spent|dépenser, passer (du temps)|We spent two days on the audit.|Nous avons passé deux jours sur l'audit.
+cut|cut|cut|couper, réduire|They cut costs last year.|Ils ont réduit les coûts l'an dernier.|Les trois formes sont identiques.
+rise|rose|risen|monter, augmenter|Prices have risen again.|Les prix ont encore augmenté.|rise (augmenter, sans complément) ≠ raise (augmenter quelque chose, régulier).
+drive|drove|driven|conduire|She drove to the client's office.|Elle est allée en voiture chez le client.
+buy|bought|bought|acheter|The company bought new software.|L'entreprise a acheté un nouveau logiciel.
+wear|wore|worn|porter (un vêtement)|He wore a suit to the interview.|Il portait un costume à l'entretien.
+choose|chose|chosen|choisir|We chose a new supplier.|Nous avons choisi un nouveau fournisseur.
+seek|sought|sought|chercher, solliciter|They sought legal advice.|Ils ont demandé un avis juridique.|Registre soutenu, fréquent dans les rapports.
+throw|threw|thrown|lancer, jeter|He threw the receipts away.|Il a jeté les reçus.
+catch|caught|caught|attraper|The auditors caught the error.|Les auditeurs ont repéré l'erreur.
+deal|dealt|dealt|traiter, s'occuper de|We dealt with the complaint quickly.|Nous avons traité la réclamation rapidement.|dealt se prononce /delt/.
+win|won|won|gagner|We won the contract.|Nous avons remporté le contrat.
+forget|forgot|forgotten|oublier|I forgot to sign the form.|J'ai oublié de signer le formulaire.
+sell|sold|sold|vendre|They sold the shares in January.|Ils ont vendu les actions en janvier.
+fight|fought|fought|se battre, combattre|The company fought the claim in court.|L'entreprise a contesté la réclamation en justice.
+bear|bore|borne|supporter, porter|The company bore the cost of the error.|L'entreprise a supporté le coût de l'erreur.
+teach|taught|taught|enseigner|She taught me how to read a balance sheet.|Elle m'a appris à lire un bilan.
+eat|ate|eaten|manger|We ate at a restaurant near the office.|Nous avons mangé dans un restaurant près du bureau.
+sing|sang|sung|chanter|She sang at the company party.|Elle a chanté à la fête de l'entreprise.
+strike|struck|struck|frapper|The idea struck me during the meeting.|L'idée m'est venue pendant la réunion.|strike a deal = conclure un accord.
+hang|hung|hung|accrocher, pendre|He hung his coat on the door.|Il a accroché son manteau à la porte.
+shake|shook|shaken|secouer|We shook hands after the deal.|Nous nous sommes serré la main après l'accord.
+ride|rode|ridden|monter (vélo, cheval), aller en|I rode my bike to work.|Je suis allé au travail à vélo.
+feed|fed|fed|nourrir|She fed the data into the system.|Elle a saisi les données dans le système.
+shoot|shot|shot|tirer, filmer|They shot a video for the training.|Ils ont tourné une vidéo pour la formation.
+fly|flew|flown|voler, prendre l'avion|I flew to Lagos on Monday.|J'ai pris l'avion pour Lagos lundi.
+hit|hit|hit|frapper, atteindre|We hit our sales target.|Nous avons atteint notre objectif de ventes.|Les trois formes sont identiques.
+hide|hid|hidden|cacher|He hid the losses in another account.|Il a caché les pertes dans un autre compte.
+freeze|froze|frozen|geler|The bank froze his accounts.|La banque a gelé ses comptes.
+steal|stole|stolen|voler (dérober)|The cashier stole money from the till.|Le caissier a volé de l'argent dans la caisse.|steal quelque chose ; rob quelqu'un ou un lieu (régulier).
+swim|swam|swum|nager|I swam in the hotel pool.|J'ai nagé dans la piscine de l'hôtel.
+sleep|slept|slept|dormir|I slept badly before the exam.|J'ai mal dormi avant l'examen.
+light|lit|lit|allumer|She lit a candle.|Elle a allumé une bougie.
+wake|woke|woken|se réveiller|I woke up at six.|Je me suis réveillé à six heures.
+drink|drank|drunk|boire|We drank coffee during the meeting.|Nous avons bu du café pendant la réunion.
+cost|cost|cost|coûter|The project cost two million dirhams.|Le projet a coûté deux millions de dirhams.|Les trois formes sont identiques.
+forgive|forgave|forgiven|pardonner|She forgave his mistake.|Elle lui a pardonné son erreur.
+hurt|hurt|hurt|blesser, faire mal|The scandal hurt the company's reputation.|Le scandale a nui à la réputation de l'entreprise.
+beat|beat|beaten|battre|We beat our competitors this year.|Nous avons battu nos concurrents cette année.
+bite|bit|bitten|mordre|The dog bit the postman.|Le chien a mordu le facteur.
+blow|blew|blown|souffler|The wind blew the papers away.|Le vent a emporté les papiers.|blow the whistle = donner l'alerte (lanceur d'alerte).
+burn|burnt|burnt|brûler|He burnt the old documents.|Il a brûlé les anciens documents.|UK : burnt ou burned ; US : burned.
+dig|dug|dug|creuser|The investigators dug deeper into the accounts.|Les enquêteurs ont creusé davantage dans les comptes.
+dream|dreamt|dreamt|rêver|I dreamt about the exam.|J'ai rêvé de l'examen.|UK : dreamt ou dreamed ; US : dreamed.
+bend|bent|bent|plier, courber|He bent the rules for a friend.|Il a contourné les règles pour un ami.
+bet|bet|bet|parier|I bet he knew about the fraud.|Je parie qu'il était au courant de la fraude.
+bind|bound|bound|lier, attacher|The contract bound both parties.|Le contrat liait les deux parties.
+bleed|bled|bled|saigner|The company bled cash for months.|L'entreprise a perdu de l'argent pendant des mois.
+breed|bred|bred|élever, engendrer|Weak controls bred fraud.|Des contrôles faibles ont favorisé la fraude.
+broadcast|broadcast|broadcast|diffuser|The news was broadcast worldwide.|L'information a été diffusée dans le monde entier.
+burst|burst|burst|éclater|The bubble burst in 2008.|La bulle a éclaté en 2008.
+cling|clung|clung|s'accrocher|He clung to his story.|Il s'est accroché à sa version.
+creep|crept|crept|ramper, se glisser|Errors crept into the figures.|Des erreurs se sont glissées dans les chiffres.
+dive|dived|dived|plonger|Share prices dived after the announcement.|Le cours des actions a plongé après l'annonce.|UK : dived ; US : dove ou dived.
+flee|fled|fled|fuir|The director fled the country.|Le directeur a fui le pays.
+fling|flung|flung|lancer violemment|She flung the door open.|Elle a ouvert la porte d'un coup.
+forbid|forbade|forbidden|interdire|The policy forbids gifts from suppliers.|La politique interdit les cadeaux des fournisseurs.
+forecast|forecast|forecast|prévoir|We forecast a ten per cent increase.|Nous avons prévu une hausse de dix pour cent.
+foresee|foresaw|foreseen|prévoir, anticiper|Nobody foresaw the crisis.|Personne n'a prévu la crise.
+grind|ground|ground|moudre, broyer|The process ground to a halt.|Le processus s'est arrêté net.
+kneel|knelt|knelt|s'agenouiller|He knelt to pick up the papers.|Il s'est agenouillé pour ramasser les papiers.
+lean|leant|leant|se pencher, s'appuyer|She leant on the desk.|Elle s'est appuyée sur le bureau.|UK : leant ou leaned ; US : leaned.
+leap|leapt|leapt|sauter, bondir|Revenue leapt by 30 per cent.|Le chiffre d'affaires a bondi de 30 pour cent.|UK : leapt ; US : leaped.
+learn|learnt|learnt|apprendre|I learnt a lot during the audit.|J'ai beaucoup appris pendant l'audit.|UK : learnt ou learned ; US : learned.
+lend|lent|lent|prêter|The bank lent them five million.|La banque leur a prêté cinq millions.|lend (prêter) ≠ borrow (emprunter, régulier).
+mislead|misled|misled|induire en erreur|The accounts misled investors.|Les comptes ont induit les investisseurs en erreur.
+mistake|mistook|mistaken|confondre, se tromper|I mistook him for the manager.|Je l'ai pris pour le responsable.
+misunderstand|misunderstood|misunderstood|mal comprendre|I misunderstood the question.|J'ai mal compris la question.
+overcome|overcame|overcome|surmonter|We overcame many problems.|Nous avons surmonté beaucoup de problèmes.
+oversee|oversaw|overseen|superviser|She oversaw the internal audit.|Elle a supervisé l'audit interne.
+overtake|overtook|overtaken|dépasser|They overtook their main competitor.|Ils ont dépassé leur principal concurrent.
+overthrow|overthrew|overthrown|renverser|The board overthrew the CEO.|Le conseil a renversé le PDG.
+overpay|overpaid|overpaid|payer trop|The supplier was overpaid twice.|Le fournisseur a été payé en trop deux fois.
+override|overrode|overridden|passer outre, contourner|The manager overrode the control.|Le responsable a contourné le contrôle.|management override = contournement des contrôles par la direction.
+quit|quit|quit|quitter, arrêter|He quit his job last year.|Il a quitté son travail l'an dernier.|UK : quit ou quitted.
+ring|rang|rung|sonner, appeler|I rang the bank this morning.|J'ai appelé la banque ce matin.
+sew|sewed|sewn|coudre|She sewed the button back on.|Elle a recousu le bouton.
+shed|shed|shed|perdre, se débarrasser de|The company shed 200 jobs.|L'entreprise a supprimé 200 emplois.
+shine|shone|shone|briller|The sun shone all day.|Le soleil a brillé toute la journée.
+show|showed|shown|montrer|The data showed a clear pattern.|Les données ont montré une tendance claire.
+shrink|shrank|shrunk|rétrécir, diminuer|Our margins shrank last year.|Nos marges ont diminué l'an dernier.
+shut|shut|shut|fermer|They shut the factory in May.|Ils ont fermé l'usine en mai.
+sink|sank|sunk|couler, sombrer|The company sank into debt.|L'entreprise a sombré dans les dettes.
+slide|slid|slid|glisser|Sales slid in the third quarter.|Les ventes ont glissé au troisième trimestre.
+smell|smelt|smelt|sentir (odeur)|Something smelt wrong about the deal.|Quelque chose sentait mauvais dans cet accord.|UK : smelt ou smelled ; US : smelled.
+sow|sowed|sown|semer|The rumours sowed doubt.|Les rumeurs ont semé le doute.
+spell|spelt|spelt|épeler|She spelt the name wrong.|Elle a mal orthographié le nom.|UK : spelt ou spelled ; US : spelled.
+spill|spilt|spilt|renverser (un liquide)|I spilt coffee on the report.|J'ai renversé du café sur le rapport.|UK : spilt ou spilled.
+spin|spun|spun|tourner, présenter (sous un jour)|They spun the bad news.|Ils ont enjolivé la mauvaise nouvelle.
+spit|spat|spat|cracher|He spat on the ground.|Il a craché par terre.
+split|split|split|diviser, partager|We split the work between three people.|Nous avons partagé le travail entre trois personnes.
+spoil|spoilt|spoilt|gâcher|The error spoilt the presentation.|L'erreur a gâché la présentation.|UK : spoilt ou spoiled.
+spread|spread|spread|répandre, étaler|The news spread quickly.|La nouvelle s'est répandue vite.
+spring|sprang|sprung|bondir, surgir|A new problem sprang up.|Un nouveau problème a surgi.
+stick|stuck|stuck|coller, rester|We stuck to the plan.|Nous nous en sommes tenus au plan.
+sting|stung|stung|piquer|A bee stung me.|Une abeille m'a piqué.
+stink|stank|stunk|puer|The whole deal stank.|Toute l'affaire sentait mauvais.
+stride|strode|stridden|marcher à grands pas|She strode into the office.|Elle est entrée dans le bureau à grands pas.
+strive|strove|striven|s'efforcer|We strove to meet the deadline.|Nous nous sommes efforcés de respecter l'échéance.
+swear|swore|sworn|jurer|The witness swore to tell the truth.|Le témoin a juré de dire la vérité.|sworn statement = déclaration sous serment.
+sweep|swept|swept|balayer|They swept the problem under the carpet.|Ils ont caché le problème sous le tapis.
+swell|swelled|swollen|gonfler|Costs swelled to five million.|Les coûts ont gonflé jusqu'à cinq millions.
+swing|swung|swung|se balancer, basculer|The vote swung in our favour.|Le vote a basculé en notre faveur.
+tear|tore|torn|déchirer|He tore up the contract.|Il a déchiré le contrat.
+thrust|thrust|thrust|pousser violemment|She thrust the papers at me.|Elle m'a mis les papiers sous le nez.
+tread|trod|trodden|marcher sur|He trod carefully during the interview.|Il a avancé prudemment pendant l'entretien.
+undergo|underwent|undergone|subir|The company underwent a full audit.|L'entreprise a subi un audit complet.
+undertake|undertook|undertaken|entreprendre|We undertook a review of all payments.|Nous avons entrepris un examen de tous les paiements.
+undo|undid|undone|défaire, annuler|He undid the last entry.|Il a annulé la dernière écriture.
+upset|upset|upset|contrarier, bouleverser|The news upset the staff.|La nouvelle a bouleversé le personnel.
+weave|wove|woven|tisser|They wove a complex web of companies.|Ils ont tissé un réseau complexe de sociétés.
+weep|wept|wept|pleurer|She wept when she heard the news.|Elle a pleuré en apprenant la nouvelle.
+wind|wound|wound|enrouler, remonter|They wound up the company.|Ils ont liquidé la société.|wind up a company = liquider une société. Se prononce /waɪnd/, /waʊnd/.
+withdraw|withdrew|withdrawn|retirer|He withdrew cash every Friday.|Il retirait de l'argent liquide chaque vendredi.
+withhold|withheld|withheld|retenir, cacher|The manager withheld key information.|Le responsable a dissimulé des informations clés.
+withstand|withstood|withstood|résister à|The bank withstood the crisis.|La banque a résisté à la crise.
+wring|wrung|wrung|tordre|She wrung the towel.|Elle a essoré la serviette.
+arise|arose|arisen|survenir, apparaître|A conflict of interest arose.|Un conflit d'intérêts est apparu.
+awake|awoke|awoken|(se) réveiller|I awoke at dawn.|Je me suis réveillé à l'aube.
+bid|bid|bid|faire une offre|They bid for the contract.|Ils ont fait une offre pour le contrat.|Aux enchères et appels d'offres : bid, bid, bid.
+dwell|dwelt|dwelt|demeurer, s'attarder|Don't dwell on your mistakes.|Ne t'attarde pas sur tes erreurs.
+fit|fitted|fitted|aller (taille), installer|They fitted new locks.|Ils ont installé de nouvelles serrures.|UK : fitted ; US : fit.
+input|input|input|saisir|She input the data incorrectly.|Elle a mal saisi les données.|On trouve aussi inputted.
+outdo|outdid|outdone|surpasser|She outdid all her colleagues.|Elle a surpassé tous ses collègues.
+rebuild|rebuilt|rebuilt|reconstruire|They rebuilt the system after the attack.|Ils ont reconstruit le système après l'attaque.
+repay|repaid|repaid|rembourser|He repaid the loan in full.|Il a remboursé le prêt en totalité.
+resell|resold|resold|revendre|They resold the goods at a profit.|Ils ont revendu les marchandises avec un bénéfice.
+rewrite|rewrote|rewritten|réécrire|I rewrote the conclusion.|J'ai réécrit la conclusion.
+shoe|shod|shod|ferrer, chausser|The horse was shod.|Le cheval a été ferré.
+slay|slew|slain|tuer (littéraire)|The dragon was slain.|Le dragon a été tué.|Rare, surtout littéraire.
+slit|slit|slit|fendre, inciser|He slit the envelope open.|Il a ouvert l'enveloppe d'un coup.
+speed|sped|sped|aller vite|The car sped away.|La voiture est partie à toute vitesse.|Au sens « accélérer » : speed up, speeded up.
+sublet|sublet|sublet|sous-louer|He sublet the flat.|Il a sous-loué l'appartement.
+wet|wet|wet|mouiller|The rain wet the documents.|La pluie a mouillé les documents.|On trouve aussi wetted.
+uphold|upheld|upheld|maintenir, confirmer|The court upheld the decision.|Le tribunal a confirmé la décision.

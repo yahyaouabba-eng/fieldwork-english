@@ -69,6 +69,18 @@ for r in rows("terms.txt"):
                       ex=ex, exFr="", note=note, pos="term", zipf=round(zipf_frequency(en, "en"), 2),
                       level="B2", src="Sélection Fieldwork", status="brouillon"))
 
+for r in rows("verbs.txt"):
+    base, past, pp, fr, ex, exfr = r[:6]
+    note = r[6] if len(r) > 6 else ""
+    iid = "v-" + slug(base)
+    if iid in seen:
+        continue
+    seen.add(iid)
+    z = round(zipf_frequency(base, "en"), 2)
+    items.append(dict(id=iid, type="verb", track="gen", domain="Verbes irréguliers", en=base, past=past, pp=pp,
+                      pos="verbe irrégulier", fr=fr, ex=ex, exFr=exfr, note=note, zipf=z, level=level_for(z),
+                      src="Sélection Fieldwork ; fréquence wordfreq (Zipf)", status="brouillon"))
+
 for it in items:
     if "def_" in it:
         it["def"] = it.pop("def_")

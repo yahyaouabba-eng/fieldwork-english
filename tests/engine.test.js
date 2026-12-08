@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { review, newCard, retrievability, intervalDays } from '../js/fsrs.js';
-import { defaultState, buildSession, answer, itemStatus, pickNew, DAY, estimateLevel, rankFor, dayJournal, dayKey } from '../js/engine.js';
-import { ensurePlan, completeTask, toggleTask, planProgress, weekStrip } from '../js/planning.js';
+import { defaultState, buildSession, answer, itemStatus, pickNew, DAY, estimateLevel, rankFor, dayJournal, dayKey, pickVerbs, sayText } from '../js/engine.js';
+import { ensurePlan, completeTask, toggleTask, planProgress, weekStrip, ensureVerbTask } from '../js/planning.js';
 
 const T0 = new Date(2026, 11, 2, 8, 0).getTime();
 const items = Array.from({ length: 40 }, (_, i) => ({
@@ -132,4 +132,24 @@ test('Week strip: previous week is reachable and past days with activity are mar
   assert.ok(prev.every(d => d.key < dayKey(T0)));
   assert.equal(prev.find(d => d.key === dayKey(T0 - 7 * DAY)).status, 'partial');
   assert.ok(weekStrip(s, T0, 0).some(d => d.status === 'today'));
+});
+
+test('Irregular verbs: own daily task, kept out of new words and of the new-word budget', () => {
+  const verbs = [['go', 'went', 'gone', 6], ['be', 'was / were', 'been', 7], ['swim', 'swam', 'swum', 4]].map(([en, past, pp, zipf]) => ({ id: 'v-' + en, type: 'verb', track: 'gen', en, past, pp, fr: en, zipf }));
+  const all = [...items, ...verbs];
+  const s = defaultState(T0);
+  assert.ok(pickNew(s, all, 40).every(it => it.type !== 'verb'));
+  assert.deepEqual(pickVerbs(s, all, 2).map(v => v.id), ['v-be', 'v-go']);
+  assert.equal(sayText(verbs[1]), 'be, was or were, been');
+  answer(s, { kind: 'learn', id: 'v-go', dir: 'r' }, 3, T0);
+  assert.equal(s.newToday.n, 0);
+  const plan = ensurePlan(s, { verbsLeft: 2, verbsSeen: 1 }, T0);
+  const t = plan.tasks.find(x => x.kind === 'verbs');
+  assert.equal(t.n, 2); assert.ok(!t.review);
+  // a plan created before the feature gets the task once
+  const old = { day: 'x', tasks: [] };
+  ensureVerbTask(old, { verbsLeft: 0, verbsSeen: 30 });
+  assert.equal(old.tasks[0].n, 10); assert.ok(old.tasks[0].review);
+  ensureVerbTask(old, { verbsLeft: 0, verbsSeen: 30 });
+  assert.equal(old.tasks.length, 1);
 });

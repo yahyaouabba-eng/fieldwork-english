@@ -1,8 +1,8 @@
 // Fieldwork: app shell, tabs and screens.
 import { load, save as persist, requestPersistence, exportBlob, parseImport, reset } from './store.js';
 import { retrievability } from './fsrs.js';
-import { buildSession, canBuild, counts, itemStatus, dueKeys, dayKey, weeklyProduced, streakDays, estimateLevel, rankFor, RANKS, markKnown, newRemainingToday, dayJournal, DAY } from './engine.js';
-import { ensurePlan, completeTask, toggleTask, planProgress, weekStrip } from './planning.js';
+import { buildSession, canBuild, counts, itemStatus, dueKeys, dayKey, weeklyProduced, streakDays, estimateLevel, rankFor, RANKS, markKnown, newRemainingToday, dayJournal, pickVerbs, isVerb, sayText, DAY } from './engine.js';
+import { ensurePlan, completeTask, toggleTask, planProgress, weekStrip, VERBS_PER_DAY } from './planning.js';
 import { runSession, runHandsFree, runShadow, popClue, alertToast } from './session.js';
 import { runMission, missionProgress, nextMission } from './missions.js';
 import { initLoupe, lw, esc } from './loupe.js';
@@ -11,8 +11,9 @@ import { englishVoices, setPreferred, speak } from './speech.js';
 const $app = document.getElementById('app');
 let state = load();
 let items = [], byId = new Map(), missions = [];
-const APP_VERSION = '1.3';
+const APP_VERSION = '1.4';
 let pendingReload = false;
+let verbQuery = '', verbFilter = 'all';
 let tab = 'today', sub = null, minutes = 10, libQuery = '', libFilter = 'all', weekOff = 0;
 
 const ICON = {
@@ -68,7 +69,9 @@ async function boot() {
 }
 
 function plan() {
-  const p = ensurePlan(state, { missionAvailable: !!nextMission(state, missions) });
+  const verbs = items.filter(isVerb);
+  const verbsSeen = verbs.filter(it => isSeen(it.id)).length;
+  const p = ensurePlan(state, { missionAvailable: !!nextMission(state, missions), verbsLeft: verbs.length - verbsSeen, verbsSeen });
   // remember the expression shown that day, so the journal can show it again later
   if (!p.chunk && items.length) p.chunk = chunkForDay(p.day).id;
   return p;
@@ -110,6 +113,9 @@ const ACTIONS = {
   wk: el => { weekOff = Math.min(0, weekOff + +el.dataset.v); render(); },
   replay: el => replayDay(el.dataset.v),
   free: el => freeReview(el.dataset.v),
+  verbs: el => learnVerbs(+el.dataset.v || VERBS_PER_DAY, 'verbs'),
+  verbreview: () => { const ids = items.filter(it => isVerb(it) && isSeen(it.id)).sort((a, b) => lastSeen(a.id) - lastSeen(b.id)).map(it => it.id); if (!ids.length) return alertToast('Apprends d\'abord quelques verbes.'); freeReview(ids.slice(0, 20)); },
+  vfilter: el => { verbFilter = el.dataset.v; render(); },
   update: () => forceUpdate(),
   freelist: () => { const ids = libraryList().filter(it => isSeen(it.id)).map(it => it.id); freeReview(ids); },
   relisten: el => { const ids = dayItems(el.dataset.v); runHandsFree(ctx(), ids.map(id => byId.get(id)), null); },
@@ -117,6 +123,8 @@ const ACTIONS = {
 
 function bind() {
   $app.querySelectorAll('[data-a]').forEach(el => el.addEventListener('click', e => { e.stopPropagation(); ACTIONS[el.dataset.a](el); }));
+  const vs = $app.querySelector('#verbSearch');
+  if (vs) vs.oninput = () => { verbQuery = vs.value; const pos = vs.selectionStart; render(); const n = $app.querySelector('#verbSearch'); n.focus(); n.setSelectionRange(pos, pos); };
   const s = $app.querySelector('#libSearch');
   if (s) s.oninput = () => { libQuery = s.value; const pos = s.selectionStart; render(); const n = $app.querySelector('#libSearch'); n.focus(); n.setSelectionRange(pos, pos); };
   $app.querySelectorAll('[data-set]').forEach(el => el.onchange = () => {
@@ -185,6 +193,7 @@ function runTask(kind) {
     const pool = items.filter(it => it.type === 'chunk').sort(() => Math.random() - .5).slice(0, 5);
     return runShadow(ctx(), pool, 'shadow');
   }
+  if (kind === 'verbs') return learnVerbs(VERBS_PER_DAY, 'verbs');
   if (kind === 'chunk') {
     const c = chunkOfDay();
     const q = [{ kind: 'learn', id: c.id, dir: 'r' }];
@@ -267,6 +276,44 @@ function planning() {
   <p class="small muted mt12">Les tâches se pointent toutes seules quand tu termines l'exercice. Tu peux aussi les cocher à la main.</p>`;
 }
 
+/** Learn the next irregular verbs (most frequent first). With none left, review the seen ones instead. */
+function learnVerbs(n, task) {
+  const fresh = pickVerbs(state, items, n);
+  const onTask = kind => { const t = completeTask(state, kind); save(); return t; };
+  if (!fresh.length) {
+    const ids = items.filter(it => isVerb(it) && isSeen(it.id)).sort((a, b) => lastSeen(a.id) - lastSeen(b.id)).slice(0, n).map(it => it.id);
+    if (!ids.length) return alertToast('Aucun verbe disponible.');
+    return runSession(ctx({ onTask }), { queue: practiceQueue(ids), mode: 'standard', task, practice: true });
+  }
+  const q = [];
+  fresh.forEach(it => q.push({ kind: 'learn', id: it.id, dir: 'r' }));
+  // then test each verb once: hide the past and participle
+  fresh.forEach(it => q.push({ kind: 'flash', id: it.id, dir: 'r', again: true }));
+  runSession(ctx({ onTask }), { queue: q, mode: 'standard', task });
+}
+
+function verbsView() {
+  const all = items.filter(isVerb).sort((a, b) => (b.zipf || 0) - (a.zipf || 0));
+  const seenN = all.filter(it => isSeen(it.id)).length;
+  const c = counts(state, all);
+  const q = verbQuery.trim().toLowerCase();
+  const f = { all: () => true, new: it => !isSeen(it.id), seen: it => isSeen(it.id) }[verbFilter];
+  const list = all.filter(f).filter(it => !q || [it.en, it.past, it.pp, it.fr].some(x => x.toLowerCase().includes(q)));
+  const mark = it => { const st = itemStatus(state, it.id); return st === 'new' ? '' : st === 'produced' ? '<span style="color:var(--ok)">●</span> ' : st === 'recognized' ? '<span style="color:#5B6B8C">●</span> ' : '<span style="color:var(--acc)">●</span> '; };
+  return `<button class="stop" data-a="back">‹ Parcours</button><div class="eyebrow mt8">General English</div><h1 class="mt4">Verbes irréguliers</h1>
+    <p class="mt4">${all.length} verbes, du plus fréquent au plus rare. Le Planning t'en donne ${VERBS_PER_DAY} par jour ; ici tu peux en apprendre autant que tu veux.</p>
+    <div class="row gap10 mt12"><div class="card grow tight" style="text-align:center"><div class="stat">${seenN}</div><div class="small muted">vus</div></div><div class="card grow tight" style="text-align:center"><div class="stat">${c.produced}</div><div class="small muted">maîtrisés</div></div><div class="card grow tight" style="text-align:center"><div class="stat">${all.length - seenN}</div><div class="small muted">à découvrir</div></div></div>
+    <div class="mt12">${bar(100 * seenN / all.length, 'acc')}</div>
+    ${seenN < all.length ? `<button class="btn primary mt12" data-a="verbs" data-v="10" style="width:100%">＋ Apprendre 10 verbes de plus</button>` : ''}
+    ${seenN ? `<button class="btn ghost mt8" data-a="verbreview" style="width:100%">↺ Réviser mes verbes (${Math.min(20, seenN)})</button>` : ''}
+    <div class="search mt16">${loupeSvg(20)}<input id="verbSearch" placeholder="Chercher : go, went, aller…" value="${esc(verbQuery)}" autocomplete="off"><span class="small muted">${list.length}</span></div>
+    <div class="row gap6 mt8 wrap">${[['all', 'Tous'], ['new', 'À découvrir'], ['seen', 'Déjà vus']].map(([k, l]) => `<button class="chip ${verbFilter === k ? 'on' : ''}" data-a="vfilter" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="card mt12 tight"><div class="vrow small muted" style="font-weight:700"><span>Base</span><span>Prétérit</span><span>Participe</span><span></span></div></div>
+    ${list.map(it => `<div class="card mt6 tight"><div class="vrow"><span class="b">${mark(it)}${esc(it.en)}</span><span>${esc(it.past)}</span><span>${esc(it.pp)}</span><button data-a="say" data-v="${esc(sayText(it))}" aria-label="Écouter">🔊</button></div>
+      <div class="small muted mt4">${esc(it.fr)}${it.note ? ` · <span style="color:var(--ink2)">${esc(it.note)}</span>` : ''}</div></div>`).join('')}
+    <p class="small muted mt12"><span style="color:var(--acc)">●</span> vu · <span style="color:#5B6B8C">●</span> reconnu · <span style="color:var(--ok)">●</span> maîtrisé. Liste et exemples rédigés pour Fieldwork (brouillon, à relire). Formes britanniques en premier.</p>`;
+}
+
 function monthLabel(wk) {
   const f = k => new Date(k + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
   return `${f(wk[0].key)} – ${f(wk[6].key)}`;
@@ -333,7 +380,7 @@ function dayView(key) {
   const isToday = key === dayKey();
   const date = new Date(key + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   const pct = j.answers ? Math.round(100 * j.ok / j.answers) : 0;
-  const row = id => { const it = byId.get(id); return `<div class="card mt8 tight"><div class="row between gap8"><div><span style="font-weight:700;font-size:16px">${lw(it.en)}</span> <span class="small muted">${esc(it.pos || '')}</span></div><button data-a="say" data-v="${esc(it.en)}" aria-label="Écouter">🔊</button></div>
+  const row = id => { const it = byId.get(id); return `<div class="card mt8 tight"><div class="row between gap8"><div><span style="font-weight:700;font-size:16px">${lw(it.en)}${isVerb(it) ? ` · ${esc(it.past)} · ${esc(it.pp)}` : ''}</span> <span class="small muted">${esc(it.pos || '')}</span></div><button data-a="say" data-v="${esc(sayText(it))}" aria-label="Écouter">🔊</button></div>
     <div class="small" style="color:var(--ink2)">${esc(it.fr)}${it.ipa ? ` · <span class="mono">/${esc(it.ipa)}/</span>` : ''}</div>${it.ex ? `<div class="small muted mt4">${esc(it.ex)}</div>` : ''}</div>`; };
   const section = (title, ids) => ids.length ? `<h3>${title} · ${ids.length}</h3>${ids.map(row).join('')}` : '';
   const errs = new Set(j.errors);
@@ -354,6 +401,7 @@ function dayView(key) {
 }
 
 function path() {
+  if (sub === 'verbs') return verbsView();
   if (sub === 'gen' || sub === 'pro' || sub === 'fraud') return trackView(sub);
   if (sub === 'career') return career();
   const cg = counts(state, items, it => it.track === 'gen' && it.type === 'word');
@@ -368,6 +416,9 @@ function path() {
     <p class="mt4">L'anglais général reste prioritaire ; le moteur mélange les deux parcours (${Math.round(100 * state.settings.proShare)} % pro).</p>
     ${campus('gen', 'General English', 'Socle de vocabulaire', 'Mots fréquents et expressions du quotidien', counts(state, items, it => it.track === 'gen'), false)}
     ${campus('pro', 'Campus Pro', 'Finance, Audit & Professional English', 'Termes comptables, audit, phrases de réunion', counts(state, items, it => it.track === 'pro'), false)}
+    <button class="card mt12" data-a="sub" data-v="verbs" style="width:100%;text-align:left"><div class="eyebrow">General English</div><div style="font-size:19px;font-weight:800;margin-top:4px">Verbes irréguliers</div>
+      <div class="small mt4" style="opacity:.7">go · went · gone : la liste complète, ${VERBS_PER_DAY} par jour dans le Planning</div><div class="mt12">${bar(100 * items.filter(it => isVerb(it) && isSeen(it.id)).length / Math.max(1, items.filter(isVerb).length), 'acc')}</div>
+      <div class="small mt4" style="opacity:.75">${items.filter(it => isVerb(it) && isSeen(it.id)).length} vus sur ${items.filter(isVerb).length}</div></button>
     ${campus('fraud', 'Forensic Academy', 'Lexique de la fraude (CFE)', 'Vocabulaire des schémas de fraude, enquête, conformité', cf, true)}
     <button class="card mt12" data-a="sub" data-v="career" style="width:100%;text-align:left"><div class="eyebrow">Career Accelerator</div><div style="font-size:19px;font-weight:800;margin-top:4px">Objectif Dubaï · Afrique</div><div class="small muted mt4">Jalons 30 / 60 / 90 / 180 / 365 jours</div></button>
     <p class="small muted mt16">Contenu V1 : ${cg.total} mots, ${cc.total} expressions, ${cp.total + cf.total} termes pro et fraude. Fiches au statut « brouillon » tant qu'elles n'ont pas été relues.</p>`;
@@ -490,7 +541,7 @@ async function forceUpdate() {
 
 function libraryList() {
   const q = libQuery.trim().toLowerCase();
-  const f = { seen: it => isSeen(it.id), all: () => true, word: it => it.type === 'word', chunk: it => it.type === 'chunk', pro: it => it.track === 'pro', fraud: it => it.track === 'fraud', fa: it => /faux ami/i.test(it.note || '') }[libFilter];
+  const f = { seen: it => isSeen(it.id), all: () => true, verb: isVerb, word: it => it.type === 'word', chunk: it => it.type === 'chunk', pro: it => it.track === 'pro', fraud: it => it.track === 'fraud', fa: it => /faux ami/i.test(it.note || '') }[libFilter];
   const list = items.filter(f).filter(it => !q || it.en.toLowerCase().includes(q) || it.fr.toLowerCase().includes(q));
   return libFilter === 'seen' ? list.sort((x, y) => lastSeen(y.id) - lastSeen(x.id)) : list;
 }
@@ -501,9 +552,9 @@ function library() {
   const bars2 = it => { const r = state.cards[it.id + ':r'], p = state.cards[it.id + ':p']; const rv = state.known[it.id] ? 100 : r ? Math.min(100, r.s * 5) : 0; const pv = p ? Math.min(100, p.s * 5) : 0; return `<div class="row gap8 mt8"><span class="small muted" style="width:12px">R</span><div class="grow">${bar(rv)}</div><span class="small muted" style="width:12px">P</span><div class="grow">${bar(pv, 'acc')}</div></div>`; };
   return `<button class="stop" data-a="back">‹ Progrès</button><div class="eyebrow mt8">Progrès · Bibliothèque</div><h1 class="mt4">Le fichier</h1>
     <div class="search mt12">${loupeSvg(20)}<input id="libSearch" placeholder="Chercher en anglais ou en français" value="${esc(libQuery)}" autocomplete="off"><span class="small muted">${list.length}</span></div>
-    <div class="row gap6 mt8 wrap">${[['all', 'Tout'], ['seen', 'Déjà vus'], ['word', 'Mots'], ['chunk', 'Expressions'], ['pro', 'Pro'], ['fraud', 'Fraude'], ['fa', 'Faux amis']].map(([k, l]) => `<button class="chip ${libFilter === k ? 'on' : ''}" data-a="lib" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="row gap6 mt8 wrap">${[['all', 'Tout'], ['seen', 'Déjà vus'], ['word', 'Mots'], ['chunk', 'Expressions'], ['verb', 'Verbes'], ['pro', 'Pro'], ['fraud', 'Fraude'], ['fa', 'Faux amis']].map(([k, l]) => `<button class="chip ${libFilter === k ? 'on' : ''}" data-a="lib" data-v="${k}">${l}</button>`).join('')}</div>
     ${seenN ? `<button class="btn accent mt12" data-a="freelist" style="width:100%">↺ Revoir ces mots · ${Math.min(seenN, 30)} déjà vus</button>` : ''}
-    ${list.slice(0, 80).map(it => `<div class="card mt8 tight"><div class="row between gap8"><div><span style="font-weight:700;font-size:16px">${esc(it.en)}</span> <span class="small muted">${esc(it.pos || '')}</span></div><button data-a="say" data-v="${esc(it.en)}">🔊</button></div>
+    ${list.slice(0, 80).map(it => `<div class="card mt8 tight"><div class="row between gap8"><div><span style="font-weight:700;font-size:16px">${esc(it.en)}${isVerb(it) ? ` · ${esc(it.past)} · ${esc(it.pp)}` : ''}</span> <span class="small muted">${esc(it.pos || '')}</span></div><button data-a="say" data-v="${esc(sayText(it))}">🔊</button></div>
       <div class="small" style="color:var(--ink2)">${esc(it.fr)}${it.ipa ? ` · <span class="mono">/${esc(it.ipa)}/</span>` : ''}</div>${bars2(it)}</div>`).join('')}
     ${list.length > 80 ? `<p class="small muted mt12">${list.length - 80} autres résultats : affine ta recherche.</p>` : ''}
     <p class="small muted mt12">R = reconnaissance, P = production. Sources : sélection Fieldwork, fréquences wordfreq (Zipf).</p>`;

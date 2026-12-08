@@ -1,6 +1,6 @@
 // Offline support. Network first (so every update reaches the phone at the next opening),
 // cache as fallback when offline or when the network is too slow.
-const VERSION = 'fieldwork-v1.3.0';
+const VERSION = 'fieldwork-v1.4.0';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/engine.js', './js/fsrs.js', './js/planning.js', './js/store.js', './js/speech.js',

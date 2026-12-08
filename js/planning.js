@@ -8,7 +8,23 @@ export const TASK_KINDS = {
   chunk: { label: () => 'Expression du jour', min: () => 1, sub: 'À dire 3 fois à voix haute' },
   mission: { label: () => 'Mission : étape suivante', min: () => 8, sub: 'Missions' },
   shadow: { label: () => 'Shadowing · 5 phrases', min: () => 4, sub: 'À voix haute' },
+  verbs: { label: (n, review) => review ? `Révision · ${n} verbes irréguliers` : `${n} verbes irréguliers`, min: n => Math.max(3, Math.round(n * 0.6)), sub: 'Base · prétérit · participe' },
 };
+
+export const VERBS_PER_DAY = 10;
+
+/** Daily irregular-verb task. Added to today's plan if missing (also to a plan created before this feature). */
+export function ensureVerbTask(plan, ctx = {}) {
+  if (plan.tasks.some(t => t.kind === 'verbs') || plan.verbsChecked) return plan;
+  plan.verbsChecked = true;
+  const left = ctx.verbsLeft || 0, seen = ctx.verbsSeen || 0;
+  if (!left && !seen) return plan;
+  const review = !left;
+  const n = review ? Math.min(VERBS_PER_DAY, seen) : Math.min(VERBS_PER_DAY, left);
+  const k = TASK_KINDS.verbs;
+  plan.tasks.push({ id: `${plan.day}-verbs`, kind: 'verbs', n, review, label: k.label(n, review), sub: k.sub, min: k.min(n), done: false, carried: false });
+  return plan;
+}
 
 function lastPlanBefore(state, today) {
   const keys = Object.keys(state.plans).filter(k => k < today).sort();
@@ -18,7 +34,7 @@ function lastPlanBefore(state, today) {
 /** Create today's plan if missing. Unchecked tasks from the last plan are carried over first. */
 export function ensurePlan(state, ctx = {}, now = Date.now()) {
   const today = dayKey(now);
-  if (state.plans[today]) return state.plans[today];
+  if (state.plans[today]) return ensureVerbTask(state.plans[today], ctx);
   const prev = lastPlanBefore(state, today);
   const carried = prev ? prev.tasks.filter(t => !t.done).map(t => ({
     ...t, done: false, doneAt: 0, carried: true, carriedFrom: t.carriedFrom || prev.day,
@@ -26,7 +42,7 @@ export function ensurePlan(state, ctx = {}, now = Date.now()) {
   const kinds = new Set(carried.map(t => t.kind));
   const tasks = [...carried];
   const add = (kind, n) => {
-    if (kinds.has(kind) || tasks.length >= 6) return;
+    if (kinds.has(kind) || tasks.length >= 7) return;
     kinds.add(kind);
     const k = TASK_KINDS[kind];
     tasks.push({ id: `${today}-${kind}`, kind, n, label: k.label(n), sub: k.sub, min: k.min(n), done: false, carried: false });
@@ -42,6 +58,7 @@ export function ensurePlan(state, ctx = {}, now = Date.now()) {
   if (ctx.missionAvailable && lighten < 3) add('mission', 1);
   if (lighten < 2) add('shadow', 5);
   const plan = { day: today, tasks, created: now, lightened: lighten };
+  ensureVerbTask(plan, ctx);
   state.plans[today] = plan;
   // keep 60 days of history
   const keys = Object.keys(state.plans).sort();
